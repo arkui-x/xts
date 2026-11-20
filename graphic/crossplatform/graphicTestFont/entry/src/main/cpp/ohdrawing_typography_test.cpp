@@ -55,8 +55,12 @@ static void InitExistFontPath()
 #else
     const std::string fontPath = std::string("/system/fonts/") + GetSystemDefaultFont(true) + ".ttf";
 #endif
-    if (fontPath.length() < sizeof(g_existFontPath)) {
-        (void)memcpy(g_existFontPath, fontPath.c_str(), fontPath.length() + 1);
+    const size_t pathLen = fontPath.length();
+    if (pathLen < sizeof(g_existFontPath)) {
+        for (size_t i = 0; i < pathLen; ++i) {
+            g_existFontPath[i] = fontPath[i];
+        }
+        g_existFontPath[pathLen] = '\0';
     }
 }
 

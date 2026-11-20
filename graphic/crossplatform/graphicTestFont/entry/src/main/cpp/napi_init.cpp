@@ -489,7 +489,7 @@ int RunCaseGuarded(int (*const cases[])(), size_t caseCount, int32_t caseNum)
     return CallGuarded(cases[caseNum]);
 }
 
-static constexpr int (*TYPOGRAPHY_CASES[])() = {
+static constexpr int (*TYPOGRAPHY_CASES[87])() = {
     OHOS::Rosen::Drawing::OHDrawingTypographyTest001,
     OHOS::Rosen::Drawing::OHDrawingTypographyTest002,
     OHOS::Rosen::Drawing::OHDrawingTypographyTest003,
@@ -578,40 +578,46 @@ static constexpr int (*TYPOGRAPHY_CASES[])() = {
     OHOS::Rosen::Drawing::OHDrawingTypographyTest105,
     OHOS::Rosen::Drawing::OHDrawingTypographyTestWithIndent,
 };
+static_assert(TYPOGRAPHY_CASES[86] != nullptr, "case table size mismatch");
 
 int ExecuteOHDrawingTypographyTestCase(int32_t caseNum)
 {
     return RunCaseUnguarded(TYPOGRAPHY_CASES, sizeof(TYPOGRAPHY_CASES) / sizeof(TYPOGRAPHY_CASES[0]), caseNum);
 }
 
-static constexpr int (*ADD_TEXT_STYLE_DECORATION_CASES[])() = {
+static constexpr int (*ADD_TEXT_STYLE_DECORATION_CASES[1])() = {
     OHOS::Rosen::Drawing::OHDrawingAddTextStyleDecoration001,
 };
+static_assert(ADD_TEXT_STYLE_DECORATION_CASES[0] != nullptr, "case table size mismatch");
 
 #if !defined(__APPLE__) && !defined(__ANDROID__)
-static constexpr int (*TEXT_LINE_CARET_OFFSETS_CASES[])() = {
+static constexpr int (*TEXT_LINE_CARET_OFFSETS_CASES[1])() = {
     OHOS::Rosen::Drawing::OHDrawingTextLineEnumerateCaretOffsets001,
 };
+static_assert(TEXT_LINE_CARET_OFFSETS_CASES[0] != nullptr, "case table size mismatch");
 #endif
 
-static constexpr int (*UNREGISTER_FONT_CASES[])() = {
+static constexpr int (*UNREGISTER_FONT_CASES[2])() = {
     OHOS::Rosen::Drawing::TestOHDrawingUnregisterFont001,
     OHOS::Rosen::Drawing::TestOHDrawingUnregisterFont002,
 };
+static_assert(UNREGISTER_FONT_CASES[1] != nullptr, "case table size mismatch");
 
-static constexpr int (*NATIVE_REGISTER_FONT_CASES[])() = {
+static constexpr int (*NATIVE_REGISTER_FONT_CASES[2])() = {
     OHOS::Rosen::Drawing::NativeDrawingRegisterFontTest001,
     OHOS::Rosen::Drawing::NativeDrawingRegisterFontTest002,
 };
+static_assert(NATIVE_REGISTER_FONT_CASES[1] != nullptr, "case table size mismatch");
 
-static constexpr int (*FONT_SUPPORTED_FROM_PATH_CASES[])() = {
+static constexpr int (*FONT_SUPPORTED_FROM_PATH_CASES[4])() = {
     OHOS::Rosen::Drawing::OHDrawingIsFontSupportedFromPath001,
     OHOS::Rosen::Drawing::OHDrawingIsFontSupportedFromPath002,
     OHOS::Rosen::Drawing::OHDrawingIsFontSupportedFromPath003,
     OHOS::Rosen::Drawing::OHDrawingIsFontSupportedFromPath004,
 };
+static_assert(FONT_SUPPORTED_FROM_PATH_CASES[3] != nullptr, "case table size mismatch");
 
-static constexpr int (*FONT_SUPPORTED_FROM_BUFFER_CASES[])() = {
+static constexpr int (*FONT_SUPPORTED_FROM_BUFFER_CASES[8])() = {
     OHOS::Rosen::Drawing::OHDrawingIsFontSupportedFromBuffer001,
     OHOS::Rosen::Drawing::OHDrawingIsFontSupportedFromBuffer002,
     OHOS::Rosen::Drawing::OHDrawingIsFontSupportedFromBuffer003,
@@ -621,8 +627,9 @@ static constexpr int (*FONT_SUPPORTED_FROM_BUFFER_CASES[])() = {
     OHOS::Rosen::Drawing::OHDrawingIsFontSupportedFromBuffer007,
     OHOS::Rosen::Drawing::OHDrawingIsFontSupportedFromBuffer008,
 };
+static_assert(FONT_SUPPORTED_FROM_BUFFER_CASES[7] != nullptr, "case table size mismatch");
 
-static constexpr int (*REGISTER_FONT_BY_INDEX_CASES[])() = {
+static constexpr int (*REGISTER_FONT_BY_INDEX_CASES[10])() = {
     OHOS::Rosen::Drawing::OHDrawingRegisterFontByIndex001,
     OHOS::Rosen::Drawing::OHDrawingRegisterFontByIndex002,
     OHOS::Rosen::Drawing::OHDrawingRegisterFontByIndex003,
@@ -634,8 +641,9 @@ static constexpr int (*REGISTER_FONT_BY_INDEX_CASES[])() = {
     OHOS::Rosen::Drawing::OHDrawingRegisterFontByIndex009,
     OHOS::Rosen::Drawing::OHDrawingRegisterFontByIndex010,
 };
+static_assert(REGISTER_FONT_BY_INDEX_CASES[9] != nullptr, "case table size mismatch");
 
-static constexpr int (*REGISTER_FONT_BUFFER_BY_INDEX_CASES[])() = {
+static constexpr int (*REGISTER_FONT_BUFFER_BY_INDEX_CASES[10])() = {
     OHOS::Rosen::Drawing::OHDrawingRegisterFontBufferByIndex001,
     OHOS::Rosen::Drawing::OHDrawingRegisterFontBufferByIndex002,
     OHOS::Rosen::Drawing::OHDrawingRegisterFontBufferByIndex003,
@@ -647,8 +655,9 @@ static constexpr int (*REGISTER_FONT_BUFFER_BY_INDEX_CASES[])() = {
     OHOS::Rosen::Drawing::OHDrawingRegisterFontBufferByIndex009,
     OHOS::Rosen::Drawing::OHDrawingRegisterFontBufferByIndex010,
 };
+static_assert(REGISTER_FONT_BUFFER_BY_INDEX_CASES[9] != nullptr, "case table size mismatch");
 
-static constexpr int (*TYPOGRAPHY_EXT_CASES[])() = {
+static constexpr int (*TYPOGRAPHY_EXT_CASES[29])() = {
     OHOS::Rosen::Drawing::OHDrawingTextStyleSetPlaceholder001,
     OHOS::Rosen::Drawing::OHDrawingSetTextShadow001,
     OHOS::Rosen::Drawing::OHDrawingSetTextStyleDecorationColor001,
@@ -679,6 +688,7 @@ static constexpr int (*TYPOGRAPHY_EXT_CASES[])() = {
     OHOS::Rosen::Drawing::OHDrawingTypographyBufferApi001,
     OHOS::Rosen::Drawing::OHDrawingGetRangeByArrayIndex001,
 };
+static_assert(TYPOGRAPHY_EXT_CASES[28] != nullptr, "case table size mismatch");
 
 } // namespace
 

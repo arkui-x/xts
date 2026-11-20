@@ -15,7 +15,6 @@
 
 #include <cstdio>
 #include <cstdint>
-#include <cstring>
 #include <fstream>
 
 #include <native_drawing/drawing_error_code.h>
@@ -72,8 +71,12 @@ const char *GetTestFontPath()
 {
     if (g_testFontPath[0] == '\0') {
         const std::string fontPath = GetBundledTestFontPath();
-        if (fontPath.length() < sizeof(g_testFontPath)) {
-            (void)memcpy(g_testFontPath, fontPath.c_str(), fontPath.length() + 1);
+        const size_t pathLen = fontPath.length();
+        if (pathLen < sizeof(g_testFontPath)) {
+            for (size_t i = 0; i < pathLen; ++i) {
+                g_testFontPath[i] = fontPath[i];
+            }
+            g_testFontPath[pathLen] = '\0';
         }
     }
     return g_testFontPath;
