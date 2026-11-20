@@ -31,6 +31,17 @@ constexpr double DECORATION_THICKNESS = 2.0;
 constexpr float FONT_VARIATION_VALUE = 1.0f;
 constexpr float TEXT_TAB_LOCATION = 150.0f;
 constexpr size_t ENCODED_TEXT_LENGTH = 12;
+constexpr double SHADOW_BLUR_RADIUS = 2.5;
+constexpr double ATTR_DOUBLE_ARRAY_VALUE_1 = 1.0;
+constexpr double ATTR_DOUBLE_ARRAY_VALUE_2 = 2.0;
+constexpr double ATTR_DOUBLE_ARRAY_VALUE_3 = 3.0;
+constexpr size_t ATTR_DOUBLE_ARRAY_SIZE = 3;
+constexpr double CONSTRAINT_SIZE = 500.0;
+constexpr double LAYOUT_MAX_WIDTH = 800.0;
+constexpr double COORDINATE_X = 10.0;
+constexpr double COORDINATE_Y = 5.0;
+constexpr size_t RANGE_INDEX_START = 0;
+constexpr size_t RANGE_INDEX_END = 5;
 } // namespace
 
 /**
@@ -62,7 +73,7 @@ int OHDrawingSetTextShadow001()
     EXPECT_NE(shadow, nullptr);
     OH_Drawing_Point* offset = OH_Drawing_PointCreate(1.0f, 2.0f);
     EXPECT_NE(offset, nullptr);
-    OH_Drawing_SetTextShadow(shadow, OH_Drawing_ColorSetArgb(COLOR_FF, 0, 0, 0), offset, 2.5);
+    OH_Drawing_SetTextShadow(shadow, OH_Drawing_ColorSetArgb(COLOR_FF, 0, 0, 0), offset, SHADOW_BLUR_RADIUS);
     OH_Drawing_SetTextShadow(nullptr, 0, nullptr, 0);
     OH_Drawing_PointDestroy(offset);
     OH_Drawing_DestroyTextShadow(shadow);
@@ -79,7 +90,7 @@ int OHDrawingSetTextStyleDecorationColor001()
     OH_Drawing_TextStyle* txtStyle = OH_Drawing_CreateTextStyle();
     EXPECT_NE(txtStyle, nullptr);
     OH_Drawing_SetTextStyleDecoration(txtStyle, TEXT_DECORATION_UNDERLINE);
-    OH_Drawing_SetTextStyleDecorationColor(txtStyle, OH_Drawing_ColorSetArgb(COLOR_FF, 0xFF, 0, 0));
+    OH_Drawing_SetTextStyleDecorationColor(txtStyle, OH_Drawing_ColorSetArgb(COLOR_FF, COLOR_FF, 0, 0));
     OH_Drawing_SetTextStyleDecorationColor(nullptr, 0);
     OH_Drawing_DestroyTextStyle(txtStyle);
     return TEST_SUCCESS_CODE;
@@ -220,7 +231,7 @@ int OHDrawingTypographyUpdate002()
     OH_Drawing_TypographyUpdateDecoration(typography, TEXT_DECORATION_UNDERLINE);
     OH_Drawing_TypographyUpdateDecorationThicknessScale(typography, DECORATION_THICKNESS);
     OH_Drawing_TypographyUpdateDecorationStyle(typography, TEXT_DECORATION_STYLE_DOTTED);
-    OH_Drawing_TypographyUpdateDecorationColor(typography, OH_Drawing_ColorSetArgb(COLOR_FF, 0xFF, 0, 0));
+    OH_Drawing_TypographyUpdateDecorationColor(typography, OH_Drawing_ColorSetArgb(COLOR_FF, COLOR_FF, 0, 0));
     OH_Drawing_DestroyTypography(typography);
     OH_Drawing_DestroyTypographyHandler(handler);
     OH_Drawing_DestroyTextStyle(txtStyle);
@@ -374,7 +385,7 @@ int OHDrawingSetTextStyleAttributeDouble001()
         TEXT_STYLE_ATTR_D_LINE_HEIGHT_MAXIMUM, ATTR_DOUBLE_VALUE);
     EXPECT_EQ(err, OH_DRAWING_SUCCESS);
     double getValue = 0.0;
-    err =     OH_Drawing_GetTextStyleAttributeDouble(txtStyle, TEXT_STYLE_ATTR_D_LINE_HEIGHT_MAXIMUM, &getValue);
+    err = OH_Drawing_GetTextStyleAttributeDouble(txtStyle, TEXT_STYLE_ATTR_D_LINE_HEIGHT_MAXIMUM, &getValue);
     EXPECT_EQ(err, OH_DRAWING_SUCCESS);
     EXPECT_EQ(getValue, ATTR_DOUBLE_VALUE);
     OH_Drawing_SetTextStyleAttributeDouble(nullptr, TEXT_STYLE_ATTR_D_LINE_HEIGHT_MAXIMUM, ATTR_DOUBLE_VALUE);
@@ -459,9 +470,9 @@ int OHDrawingSetTypographyStyleAttributeDoubleArray001()
 {
     OH_Drawing_TypographyStyle* typoStyle = OH_Drawing_CreateTypographyStyle();
     EXPECT_NE(typoStyle, nullptr);
-    double values[] = { 1.0, 2.0, 3.0 };
+    double values[] = { ATTR_DOUBLE_ARRAY_VALUE_1, ATTR_DOUBLE_ARRAY_VALUE_2, ATTR_DOUBLE_ARRAY_VALUE_3 };
     OH_Drawing_ErrorCode err = OH_Drawing_SetTypographyStyleAttributeDoubleArray(typoStyle,
-        TYPOGRAPHY_STYLE_ATTR_DA_LINE_HEAD_INDENT, values, 3);
+        TYPOGRAPHY_STYLE_ATTR_DA_LINE_HEAD_INDENT, values, ATTR_DOUBLE_ARRAY_SIZE);
     EXPECT_EQ(err, OH_DRAWING_SUCCESS);
     double* getValues = nullptr;
     size_t getLen = 0;
@@ -469,11 +480,13 @@ int OHDrawingSetTypographyStyleAttributeDoubleArray001()
         TYPOGRAPHY_STYLE_ATTR_DA_LINE_HEAD_INDENT, &getValues, &getLen);
     EXPECT_EQ(err, OH_DRAWING_SUCCESS);
     if (getLen > 0 && getValues != nullptr) {
-        EXPECT_EQ(getLen, static_cast<size_t>(3));
-        EXPECT_EQ(getValues[0], 1.0);
+        EXPECT_EQ(getLen, ATTR_DOUBLE_ARRAY_SIZE);
+        EXPECT_EQ(getValues[0], ATTR_DOUBLE_ARRAY_VALUE_1);
     }
-    OH_Drawing_SetTypographyStyleAttributeDoubleArray(nullptr, TYPOGRAPHY_STYLE_ATTR_DA_LINE_HEAD_INDENT, values, 3);
-    OH_Drawing_GetTypographyStyleAttributeDoubleArray(nullptr, TYPOGRAPHY_STYLE_ATTR_DA_LINE_HEAD_INDENT, &getValues, &getLen);
+    OH_Drawing_SetTypographyStyleAttributeDoubleArray(nullptr, TYPOGRAPHY_STYLE_ATTR_DA_LINE_HEAD_INDENT, values,
+        ATTR_DOUBLE_ARRAY_SIZE);
+    OH_Drawing_GetTypographyStyleAttributeDoubleArray(nullptr, TYPOGRAPHY_STYLE_ATTR_DA_LINE_HEAD_INDENT,
+        &getValues, &getLen);
     OH_Drawing_DestroyTypographyStyle(typoStyle);
     return TEST_SUCCESS_CODE;
 }
@@ -522,7 +535,7 @@ int OHDrawingTypographyLayoutWithConstraintsWithBuffer001()
     OH_Drawing_TypographyHandlerPopTextStyle(handler);
     OH_Drawing_Typography* typography = OH_Drawing_CreateTypography(handler);
     EXPECT_NE(typography, nullptr);
-    OH_Drawing_RectSize constraints{ 500.0, 500.0 };
+    OH_Drawing_RectSize constraints{ CONSTRAINT_SIZE, CONSTRAINT_SIZE };
     OH_Drawing_Array* fitStrRangeArr = nullptr;
     size_t fitStrRangeArrayLen = 0;
     OH_Drawing_RectSize result = OH_Drawing_TypographyLayoutWithConstraintsWithBuffer(typography, constraints,
@@ -594,7 +607,9 @@ int OHDrawingCreateFontDescriptor001()
     OH_Drawing_FontDescriptor* desc = OH_Drawing_CreateFontDescriptor();
     EXPECT_NE(desc, nullptr);
     OH_Drawing_DestroyFontDescriptor(desc);
-    EXPECT_EQ(OH_Drawing_CreateFontDescriptor() != nullptr, true);
+    OH_Drawing_FontDescriptor* desc2 = OH_Drawing_CreateFontDescriptor();
+    EXPECT_EQ(desc2 != nullptr, true);
+    OH_Drawing_DestroyFontDescriptor(desc2);
     return TEST_SUCCESS_CODE;
 }
 
@@ -615,17 +630,18 @@ int OHDrawingTypographyBufferApi001()
     OH_Drawing_TypographyHandlerPopTextStyle(handler);
     OH_Drawing_Typography* typography = OH_Drawing_CreateTypography(handler);
     EXPECT_NE(typography, nullptr);
-    OH_Drawing_TypographyLayout(typography, 800.0);
+    OH_Drawing_TypographyLayout(typography, LAYOUT_MAX_WIDTH);
 
     OH_Drawing_PositionAndAffinity* pos =
-        OH_Drawing_TypographyGetCharacterPositionAtCoordinateWithBuffer(typography, 10.0, 5.0, TEXT_ENCODING_UTF8);
+        OH_Drawing_TypographyGetCharacterPositionAtCoordinateWithBuffer(typography, COORDINATE_X, COORDINATE_Y,
+            TEXT_ENCODING_UTF8);
     if (pos != nullptr) {
         OH_Drawing_DestroyPositionAndAffinity(pos);
     }
 
     OH_Drawing_Range* actualGlyphRange = nullptr;
     OH_Drawing_Range* charRange = OH_Drawing_TypographyGetCharacterRangeForGlyphRangeWithBuffer(
-        typography, 0, 5, &actualGlyphRange, TEXT_ENCODING_UTF8);
+        typography, RANGE_INDEX_START, RANGE_INDEX_END, &actualGlyphRange, TEXT_ENCODING_UTF8);
     if (charRange != nullptr) {
         OH_Drawing_ReleaseRangeBuffer(charRange);
     }
@@ -635,7 +651,7 @@ int OHDrawingTypographyBufferApi001()
 
     OH_Drawing_Range* actualCharRange = nullptr;
     OH_Drawing_Range* glyphRange = OH_Drawing_TypographyGetGlyphRangeForCharacterRangeWithBuffer(
-        typography, 0, 5, &actualCharRange, TEXT_ENCODING_UTF8);
+        typography, RANGE_INDEX_START, RANGE_INDEX_END, &actualCharRange, TEXT_ENCODING_UTF8);
     if (glyphRange != nullptr) {
         OH_Drawing_ReleaseRangeBuffer(glyphRange);
     }
@@ -666,5 +682,3 @@ int OHDrawingGetRangeByArrayIndex001()
 } // namespace Drawing
 } // namespace Rosen
 } // namespace OHOS
-
-

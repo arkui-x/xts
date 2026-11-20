@@ -41,6 +41,7 @@ endif ()
 add_library(entry SHARED
     ${NATIVE_SOURCE_PATH}/napi_init.cpp
     ${NATIVE_SOURCE_PATH}/ohdrawing_typography_test.cpp
+    ${NATIVE_SOURCE_PATH}/ohdrawing_typography_test2.cpp
     ${NATIVE_SOURCE_PATH}/ohdrawing_register_font_test.cpp
     ${NATIVE_SOURCE_PATH}/ohdrawing_typography_ext_test.cpp
     ${NATIVE_SOURCE_PATH}/arkuix_drawing_shim.cpp)

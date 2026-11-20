@@ -1,4 +1,4 @@
-/*
+﻿/*
  * Copyright (C) 2026 Huawei Device Co., Ltd.
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -116,21 +116,104 @@ inline void AssertFloatEqImpl(float v1, float v2, const char *expr1, const char 
     }
 }
 
-#define EXPECT_NE(v1, v2) AssertNeImpl((v1), (v2), #v1, #v2, AssertLocation({ __FILE__, __LINE__ }))
-#define EXPECT_EQ(v1, v2) AssertEqImpl((v1), (v2), #v1, #v2, AssertLocation({ __FILE__, __LINE__ }))
-#define ASSERT_NE(v1, v2) AssertNeImpl((v1), (v2), #v1, #v2, AssertLocation({ __FILE__, __LINE__ }))
-#define ASSERT_EQ(v1, v2) AssertEqImpl((v1), (v2), #v1, #v2, AssertLocation({ __FILE__, __LINE__ }))
-#define EXPECT_NEAR(v1, v2, abs_error) AssertNearImpl((v1), (v2), (abs_error), #abs_error, AssertLocation({ __FILE__, __LINE__ }))
-#define EXPECT_TRUE(expr) AssertTrueImpl(static_cast<bool>(expr), #expr, AssertLocation({ __FILE__, __LINE__ }))
-#define ASSERT_TRUE(expr) AssertTrueImpl(static_cast<bool>(expr), #expr, AssertLocation({ __FILE__, __LINE__ }))
-#define EXPECT_FALSE(expr) AssertFalseImpl(static_cast<bool>(expr), #expr, AssertLocation({ __FILE__, __LINE__ }))
-#define EXPECT_LE(v1, v2) AssertLeImpl((v1), (v2), #v1, #v2, AssertLocation({ __FILE__, __LINE__ }))
-#define EXPECT_GE(v1, v2) AssertGeImpl((v1), (v2), #v1, #v2, AssertLocation({ __FILE__, __LINE__ }))
-#define ASSERT_LE(v1, v2) AssertLeImpl((v1), (v2), #v1, #v2, AssertLocation({ __FILE__, __LINE__ }))
-#define ASSERT_GE(v1, v2) AssertGeImpl((v1), (v2), #v1, #v2, AssertLocation({ __FILE__, __LINE__ }))
-#define ASSERT_GT(v1, v2) AssertGtImpl((v1), (v2), #v1, #v2, AssertLocation({ __FILE__, __LINE__ }))
-#define EXPECT_GT(v1, v2) AssertGtImpl((v1), (v2), #v1, #v2, AssertLocation({ __FILE__, __LINE__ }))
-#define EXPECT_FLOAT_EQ(v1, v2) AssertFloatEqImpl(static_cast<float>(v1), static_cast<float>(v2), #v1, #v2, AssertLocation({ __FILE__, __LINE__ }))
+template <typename T1, typename T2>
+inline void EXPECT_NE(const T1 &v1, const T2 &v2,
+                      const AssertLocation &loc = AssertLocation({ __builtin_FILE(), __builtin_LINE() }))
+{
+    AssertNeImpl(v1, v2, "lhs", "rhs", loc);
+}
+
+template <typename T1, typename T2>
+inline void EXPECT_EQ(const T1 &v1, const T2 &v2,
+                      const AssertLocation &loc = AssertLocation({ __builtin_FILE(), __builtin_LINE() }))
+{
+    AssertEqImpl(v1, v2, "lhs", "rhs", loc);
+}
+
+template <typename T1, typename T2>
+inline void ASSERT_NE(const T1 &v1, const T2 &v2,
+                      const AssertLocation &loc = AssertLocation({ __builtin_FILE(), __builtin_LINE() }))
+{
+    AssertNeImpl(v1, v2, "lhs", "rhs", loc);
+}
+
+template <typename T1, typename T2>
+inline void ASSERT_EQ(const T1 &v1, const T2 &v2,
+                      const AssertLocation &loc = AssertLocation({ __builtin_FILE(), __builtin_LINE() }))
+{
+    AssertEqImpl(v1, v2, "lhs", "rhs", loc);
+}
+
+template <typename T1, typename T2, typename T3>
+inline void EXPECT_NEAR(const T1 &v1, const T2 &v2, const T3 &absError,
+                        const AssertLocation &loc = AssertLocation({ __builtin_FILE(), __builtin_LINE() }))
+{
+    AssertNearImpl(v1, v2, absError, "absError", loc);
+}
+
+inline void EXPECT_TRUE(bool value, const AssertLocation &loc = AssertLocation({ __builtin_FILE(), __builtin_LINE() }))
+{
+    AssertTrueImpl(value, "expr", loc);
+}
+
+inline void ASSERT_TRUE(bool value, const AssertLocation &loc = AssertLocation({ __builtin_FILE(), __builtin_LINE() }))
+{
+    AssertTrueImpl(value, "expr", loc);
+}
+
+inline void EXPECT_FALSE(bool value, const AssertLocation &loc = AssertLocation({ __builtin_FILE(), __builtin_LINE() }))
+{
+    AssertFalseImpl(value, "expr", loc);
+}
+
+template <typename T1, typename T2>
+inline void EXPECT_LE(const T1 &v1, const T2 &v2,
+                      const AssertLocation &loc = AssertLocation({ __builtin_FILE(), __builtin_LINE() }))
+{
+    AssertLeImpl(v1, v2, "lhs", "rhs", loc);
+}
+
+template <typename T1, typename T2>
+inline void EXPECT_GE(const T1 &v1, const T2 &v2,
+                      const AssertLocation &loc = AssertLocation({ __builtin_FILE(), __builtin_LINE() }))
+{
+    AssertGeImpl(v1, v2, "lhs", "rhs", loc);
+}
+
+template <typename T1, typename T2>
+inline void ASSERT_LE(const T1 &v1, const T2 &v2,
+                      const AssertLocation &loc = AssertLocation({ __builtin_FILE(), __builtin_LINE() }))
+{
+    AssertLeImpl(v1, v2, "lhs", "rhs", loc);
+}
+
+template <typename T1, typename T2>
+inline void ASSERT_GE(const T1 &v1, const T2 &v2,
+                      const AssertLocation &loc = AssertLocation({ __builtin_FILE(), __builtin_LINE() }))
+{
+    AssertGeImpl(v1, v2, "lhs", "rhs", loc);
+}
+
+template <typename T1, typename T2>
+inline void ASSERT_GT(const T1 &v1, const T2 &v2,
+                      const AssertLocation &loc = AssertLocation({ __builtin_FILE(), __builtin_LINE() }))
+{
+    AssertGtImpl(v1, v2, "lhs", "rhs", loc);
+}
+
+template <typename T1, typename T2>
+inline void EXPECT_GT(const T1 &v1, const T2 &v2,
+                      const AssertLocation &loc = AssertLocation({ __builtin_FILE(), __builtin_LINE() }))
+{
+    AssertGtImpl(v1, v2, "lhs", "rhs", loc);
+}
+
+template <typename T1, typename T2>
+inline void EXPECT_FLOAT_EQ(const T1 &v1, const T2 &v2,
+                            const AssertLocation &loc = AssertLocation({ __builtin_FILE(), __builtin_LINE() }))
+{
+    AssertFloatEqImpl(static_cast<float>(v1), static_cast<float>(v2), "lhs", "rhs", loc);
+}
 
 inline void OHPrintf(const char *fmt, ...)
 {
@@ -146,10 +229,12 @@ inline int SafeMemcpy(void *dst, size_t dstSize, const void *src, size_t len)
     if (dst == nullptr || src == nullptr || len > dstSize) {
         return -1;
     }
-    if (memcpy(dst, src, len) != nullptr) {
-        return 0;
+    unsigned char *dstByte = static_cast<unsigned char *>(dst);
+    const unsigned char *srcByte = static_cast<const unsigned char *>(src);
+    for (size_t i = 0; i < len; ++i) {
+        dstByte[i] = srcByte[i];
     }
-    return -1;
+    return 0;
 }
 
 const char *GetSystemDefaultFont(bool replaceUnderline = false);

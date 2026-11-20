@@ -1,4 +1,4 @@
-/*
+﻿/*
  * Copyright (C) 2026 Huawei Device Co., Ltd.
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -34,16 +34,19 @@ constexpr int REG_ZERO = 0;
 constexpr int REG_ONE = 1;
 constexpr int REG_SIX = 6;
 constexpr size_t FONT_BUFFER_SIZE = 128;
+constexpr size_t SMALL_BUFFER_SIZE = 16;
+constexpr size_t PARTIAL_BUFFER_SIZE = 512;
+constexpr uint8_t BUFFER_FILL_BYTE_FF = 0xFF;
+constexpr uint8_t BUFFER_FILL_BYTE_AA = 0xAA;
 const char *FONT_FAMILY = "Roboto-Black";
 const char *FONT_PATH = "/data/Roboto-Black.ttf";
 
-// Constants for API 23 register-font tests (ported from nativeFontNdk/NativeFontNdk5Test.cpp)
+// Constants for API 23 register-font tests (ported from the OpenHarmony XTS font test suite)
 #if defined(__APPLE__) || defined(__ANDROID__)
 // Use the test font bundled with the app instead of the OHOS system font path.
 static std::string g_testFontPathStr = GetBundledTestFontPath();
-const char *TEST_FONT_PATH = g_testFontPathStr.c_str();
 #else
-constexpr const char *TEST_FONT_PATH = "/system/fonts/HarmonyOS_Sans.ttf";
+constexpr const char *SYSTEM_TEST_FONT_PATH = "/system/fonts/HarmonyOS_Sans.ttf";
 #endif
 constexpr const char *UNSUPPORTED_FONT_PATH = "/invalid/path/font.xyz";
 constexpr const char *INVALID_TTC_PATH = "/invalid/path/font.ttc";
@@ -63,9 +66,21 @@ constexpr size_t MAX_REGISTRATION_COUNT = 3;
 constexpr size_t MIN_FILE_SIZE_THRESHOLD = 100;
 constexpr size_t LARGE_BUFFER_SIZE = 1024 * 1024; // 1MB
 
+#if defined(__APPLE__) || defined(__ANDROID__)
+const char *GetTestFontPath()
+{
+    return g_testFontPathStr.c_str();
+}
+#else
+const char *GetTestFontPath()
+{
+    return SYSTEM_TEST_FONT_PATH;
+}
+#endif
+
 inline bool ReadFontFile(uint8_t **buffer, size_t *bufferSize)
 {
-    FILE *fontFile = fopen(TEST_FONT_PATH, "rb");
+    FILE *fontFile = fopen(GetTestFontPath(), "rb");
     if (fontFile == nullptr) {
         return false;
     }
@@ -89,7 +104,9 @@ inline bool ReadFontFile(uint8_t **buffer, size_t *bufferSize)
         }
         success = true;
     } while (false);
-    fclose(fontFile);
+    if (fclose(fontFile) != 0) {
+        success = false;
+    }
     if (!success && *buffer != nullptr) {
         delete[] *buffer;
         *buffer = nullptr;
@@ -155,7 +172,7 @@ int NativeDrawingRegisterFontTest002()
  */
 int OHDrawingIsFontSupportedFromPath001()
 {
-    bool isSupported = OH_Drawing_IsFontSupportedFromPath(TEST_FONT_PATH);
+    bool isSupported = OH_Drawing_IsFontSupportedFromPath(GetTestFontPath());
     EXPECT_EQ(isSupported, true);
     return TEST_SUCCESS_CODE;
 }
@@ -287,7 +304,7 @@ int OHDrawingIsFontSupportedFromBuffer004()
 int OHDrawingIsFontSupportedFromBuffer005()
 {
     uint8_t *buffer = new uint8_t[VALID_BUFFER_SIZE];
-    constexpr uint8_t byteModuloBase = 256;
+    constexpr size_t byteModuloBase = 256;
     for (size_t i = 0; i < VALID_BUFFER_SIZE; i++) {
         buffer[i] = static_cast<uint8_t>(i % byteModuloBase);
     }
@@ -329,10 +346,10 @@ int OHDrawingIsFontSupportedFromBuffer006()
  */
 int OHDrawingIsFontSupportedFromBuffer007()
 {
-    const size_t smallBufferSize = 16;
+    const size_t smallBufferSize = SMALL_BUFFER_SIZE;
     uint8_t *buffer = new uint8_t[smallBufferSize];
     for (size_t i = 0; i < smallBufferSize; i++) {
-        buffer[i] = 0xFF;
+        buffer[i] = BUFFER_FILL_BYTE_FF;
     }
     bool isSupported = OH_Drawing_IsFontSupportedFromBuffer(buffer, smallBufferSize);
     EXPECT_EQ(isSupported, false);
@@ -350,10 +367,10 @@ int OHDrawingIsFontSupportedFromBuffer007()
  */
 int OHDrawingIsFontSupportedFromBuffer008()
 {
-    const size_t partialSize = 512;
+    const size_t partialSize = PARTIAL_BUFFER_SIZE;
     uint8_t *buffer = new uint8_t[partialSize];
     for (size_t i = 0; i < partialSize; i++) {
-        buffer[i] = 0xAA;
+        buffer[i] = BUFFER_FILL_BYTE_AA;
     }
     bool isSupported = OH_Drawing_IsFontSupportedFromBuffer(buffer, partialSize);
     EXPECT_EQ(isSupported, false);
@@ -373,7 +390,8 @@ int OHDrawingRegisterFontByIndex001()
 {
     OH_Drawing_FontCollection *fontCollection = OH_Drawing_CreateFontCollection();
     EXPECT_NE(fontCollection, nullptr);
-    uint32_t errorCode = OH_Drawing_RegisterFontByIndex(fontCollection, TEST_FONT_FAMILY, TEST_FONT_PATH, VALID_INDEX);
+    uint32_t errorCode =
+        OH_Drawing_RegisterFontByIndex(fontCollection, TEST_FONT_FAMILY, GetTestFontPath(), VALID_INDEX);
     EXPECT_EQ(errorCode, OH_DRAWING_SUCCESS);
     OH_Drawing_DestroyFontCollection(fontCollection);
     return TEST_SUCCESS_CODE;
@@ -389,7 +407,7 @@ int OHDrawingRegisterFontByIndex001()
  */
 int OHDrawingRegisterFontByIndex002()
 {
-    uint32_t errorCode = OH_Drawing_RegisterFontByIndex(nullptr, TEST_FONT_FAMILY, TEST_FONT_PATH, VALID_INDEX);
+    uint32_t errorCode = OH_Drawing_RegisterFontByIndex(nullptr, TEST_FONT_FAMILY, GetTestFontPath(), VALID_INDEX);
     EXPECT_NE(errorCode, OH_DRAWING_SUCCESS);
     return TEST_SUCCESS_CODE;
 }
@@ -406,7 +424,8 @@ int OHDrawingRegisterFontByIndex003()
 {
     OH_Drawing_FontCollection *fontCollection = OH_Drawing_CreateFontCollection();
     EXPECT_NE(fontCollection, nullptr);
-    uint32_t errorCode = OH_Drawing_RegisterFontByIndex(fontCollection, EMPTY_FONT_FAMILY, TEST_FONT_PATH, VALID_INDEX);
+    uint32_t errorCode =
+        OH_Drawing_RegisterFontByIndex(fontCollection, EMPTY_FONT_FAMILY, GetTestFontPath(), VALID_INDEX);
     EXPECT_EQ(errorCode, OH_DRAWING_SUCCESS);
     OH_Drawing_DestroyFontCollection(fontCollection);
     return TEST_SUCCESS_CODE;
@@ -424,7 +443,8 @@ int OHDrawingRegisterFontByIndex004()
 {
     OH_Drawing_FontCollection *fontCollection = OH_Drawing_CreateFontCollection();
     EXPECT_NE(fontCollection, nullptr);
-    uint32_t errorCode = OH_Drawing_RegisterFontByIndex(fontCollection, NULL_FONT_FAMILY, TEST_FONT_PATH, VALID_INDEX);
+    uint32_t errorCode =
+        OH_Drawing_RegisterFontByIndex(fontCollection, NULL_FONT_FAMILY, GetTestFontPath(), VALID_INDEX);
     EXPECT_EQ(errorCode, OH_DRAWING_SUCCESS);
     OH_Drawing_DestroyFontCollection(fontCollection);
     return TEST_SUCCESS_CODE;
@@ -478,7 +498,8 @@ int OHDrawingRegisterFontByIndex007()
 {
     OH_Drawing_FontCollection *fontCollection = OH_Drawing_CreateFontCollection();
     EXPECT_NE(fontCollection, nullptr);
-    uint32_t errorCode = OH_Drawing_RegisterFontByIndex(fontCollection, TEST_FONT_FAMILY, INVALID_TTC_PATH, VALID_INDEX);
+    uint32_t errorCode =
+        OH_Drawing_RegisterFontByIndex(fontCollection, TEST_FONT_FAMILY, INVALID_TTC_PATH, VALID_INDEX);
     EXPECT_NE(errorCode, OH_DRAWING_SUCCESS);
     OH_Drawing_DestroyFontCollection(fontCollection);
     return TEST_SUCCESS_CODE;
@@ -497,7 +518,7 @@ int OHDrawingRegisterFontByIndex008()
     OH_Drawing_FontCollection *fontCollection = OH_Drawing_CreateFontCollection();
     EXPECT_NE(fontCollection, nullptr);
     uint32_t errorCode =
-        OH_Drawing_RegisterFontByIndex(fontCollection, TEST_FONT_FAMILY, TEST_FONT_PATH, INVALID_INDEX);
+        OH_Drawing_RegisterFontByIndex(fontCollection, TEST_FONT_FAMILY, GetTestFontPath(), INVALID_INDEX);
     EXPECT_NE(errorCode, OH_DRAWING_SUCCESS);
     OH_Drawing_DestroyFontCollection(fontCollection);
     return TEST_SUCCESS_CODE;
@@ -770,7 +791,7 @@ int OHDrawingRegisterFontBufferByIndex010()
     bool readSuccess = ReadFontFile(&buffer, &fileSize);
     EXPECT_EQ(readSuccess, true);
     const char *fontFamilies[] = { "CustomFont1", "CustomFont2", "CustomFont3" };
-    const size_t fontFamilyCount = 3;
+    const size_t fontFamilyCount = sizeof(fontFamilies) / sizeof(fontFamilies[0]);
     for (size_t i = 0; i < fontFamilyCount; i++) {
         uint32_t errorCode = OH_Drawing_RegisterFontBufferByIndex(fontCollection, fontFamilies[i], buffer,
             fileSize, VALID_INDEX);

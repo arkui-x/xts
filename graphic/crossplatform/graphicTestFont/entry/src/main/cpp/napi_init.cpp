@@ -1,14 +1,12 @@
-#include "napi/native_api.h"
+﻿#include "napi/native_api.h"
 
-
-#include <stdio.h>
+#include <cstdio>
 
 #ifdef __ANDROID__
 #include <android/log.h>
 #include <jni.h>
 #endif
 
-#include <string.h>
 #include <native_drawing/drawing_font_collection.h>
 #include <native_drawing/drawing_register_font.h>
 #include <native_drawing/drawing_text_typography.h>
@@ -21,6 +19,9 @@ constexpr int32_t FAIL = 1;
 constexpr int32_t ARR_NUM_0 = 0;
 constexpr int32_t ARR_NUM_1 = 1;
 constexpr size_t LOG_LINE_MAX = 3000;
+constexpr size_t MSG_BUFFER_SIZE = 16384;
+constexpr size_t PATH_BUFFER_SIZE = 512;
+constexpr size_t LOG_MSG_BUFFER_SIZE = 2048;
 }
 
 #ifdef __ANDROID__
@@ -33,7 +34,7 @@ extern "C" JNIEXPORT jint JNICALL JNI_OnLoad(JavaVM *vm, void *reserved)
     g_javaVm = vm;
     JNIEnv *env = nullptr;
     if (vm->GetEnv(reinterpret_cast<void **>(&env), JNI_VERSION_1_6) == JNI_OK && env != nullptr) {
-        jclass cls = env->FindClass("com/arkuiX/myapplication/font/TestLogBridge");
+            jclass cls = env->FindClass("com/arkuiX/myapplication/font/TestLogBridge");
         if (cls != nullptr) {
             jmethodID printId = env->GetStaticMethodID(cls, "print", "(Ljava/lang/String;)V");
             if (printId != nullptr) {
@@ -46,11 +47,11 @@ extern "C" JNIEXPORT jint JNICALL JNI_OnLoad(JavaVM *vm, void *reserved)
 }
 
 /**
- * Write one line to the Android log via the Java TestLogBridge. Direct writes
- * to liblog from native code are dropped on some vendor ROMs (e.g. ColorOS),
- * so the line is handed to the Java bridge which forwards it to the main
- * thread. Keep the per-run line count low: some ROMs enforce a per-process
- * log quota and drop lines once it is exceeded.
+ * Write one line to the Android log via the Java TestLogBridge. Direct native
+ * log writes are dropped on some vendor ROMs (e.g. ColorOS), so the line is
+ * handed to the Java bridge which forwards it to the main thread. Keep the
+ * per-run line count low: some ROMs enforce a per-process log quota and drop
+ * lines once it is exceeded.
  */
 static void PrintLineAndroid(const char *line)
 {
@@ -112,42 +113,60 @@ static bool ShouldForwardLine(const char *line)
 }
 
 /**
- * Forward a test report message to the platform console (logcat on Android).
- * Each line of the message is emitted as a separate entry with the tag
- * expected by the "ace test" log stream.
+ * Forward one filtered report line to the platform console (the system log on
+ * Android). Each line is emitted as a separate entry with the tag expected by
+ * the "ace test" log stream.
+ */
+static void PrintReportLine(const char *line)
+{
+    if (!ShouldForwardLine(line)) {
+        return;
+    }
+#ifdef __ANDROID__
+    PrintLineAndroid(line);
+#else
+    printf("print message: %s\n", line);
+#endif
+}
+
+/**
+ * Split one logical report line into chunks of at most LOG_LINE_MAX bytes and
+ * forward every chunk.
+ */
+static void ForwardLineChunks(const char *msg, size_t start, size_t len)
+{
+    size_t offset = 0;
+    while (offset < len) {
+        size_t chunk = len - offset;
+        if (chunk > LOG_LINE_MAX) {
+            chunk = LOG_LINE_MAX;
+        }
+        char line[LOG_LINE_MAX + 1] = {0};
+        for (size_t j = 0; j < chunk; ++j) {
+            line[j] = msg[start + offset + j];
+        }
+        offset += chunk;
+        PrintReportLine(line);
+    }
+}
+
+/**
+ * Forward a test report message to the platform console (the system log on
+ * Android). Each line of the message is emitted as a separate entry with the
+ * tag expected by the "ace test" log stream.
  */
 static napi_value WriteConsoleLog(napi_env env, napi_callback_info info)
 {
     size_t argc = 1;
     napi_value args[1] = {nullptr};
     napi_get_cb_info(env, info, &argc, args, nullptr, nullptr);
-    char msg[16384] = {0};
+    char msg[MSG_BUFFER_SIZE] = {0};
     size_t msgLen = 0;
     napi_get_value_string_utf8(env, args[0], msg, sizeof(msg), &msgLen);
     size_t start = 0;
     for (size_t i = 0; i <= msgLen; ++i) {
         if (i == msgLen || msg[i] == '\n') {
-            size_t len = i - start;
-            size_t offset = 0;
-            while (offset < len) {
-                size_t chunk = len - offset;
-                if (chunk > LOG_LINE_MAX) {
-                    chunk = LOG_LINE_MAX;
-                }
-                char line[LOG_LINE_MAX + 1] = {0};
-                for (size_t j = 0; j < chunk; ++j) {
-                    line[j] = msg[start + offset + j];
-                }
-                offset += chunk;
-                if (!ShouldForwardLine(line)) {
-                    continue;
-                }
-#ifdef __ANDROID__
-                PrintLineAndroid(line);
-#else
-                printf("print message: %s\n", line);
-#endif
-            }
+            ForwardLineChunks(msg, start, i - start);
             start = i + 1;
         }
     }
@@ -164,8 +183,8 @@ static napi_value WriteTestLog(napi_env env, napi_callback_info info)
     size_t argc = 2;
     napi_value args[2] = {nullptr};
     napi_get_cb_info(env, info, &argc, args, nullptr, nullptr);
-    char path[512] = {0};
-    char msg[2048] = {0};
+    char path[PATH_BUFFER_SIZE] = {0};
+    char msg[LOG_MSG_BUFFER_SIZE] = {0};
     size_t pathLen = 0;
     size_t msgLen = 0;
     napi_get_value_string_utf8(env, args[0], path, sizeof(path), &pathLen);
@@ -173,7 +192,9 @@ static napi_value WriteTestLog(napi_env env, napi_callback_info info)
     FILE *fp = fopen(path, "a");
     if (fp != nullptr) {
         fprintf(fp, "%s\n", msg);
-        fclose(fp);
+        if (fclose(fp) != 0) {
+            printf("close test log file failed\n");
+        }
     }
     napi_value result = nullptr;
     napi_create_int32(env, SUCCESS, &result);
@@ -224,7 +245,7 @@ static napi_value Add(napi_env env, napi_callback_info info)
 /**
  * @tc.name: testOHDrawingCreateFontCollection0100
  * @tc.desc: test OH_Drawing_CreateFontCollection with normal scenario
- * source: nativedrawing/nativeDrawingndk.cpp OHDrawingCreateFontCollection
+ * source: the OpenHarmony XTS native drawing test suite (OHDrawingCreateFontCollection)
  */
 static napi_value OHDrawingCreateFontCollection0100(napi_env env, napi_callback_info info)
 {
@@ -310,7 +331,7 @@ static napi_value OHDrawingDisableFontCollectionSystemFont0100(napi_env env, nap
 /**
  * @tc.name: testOHDrawingCreateSharedFontCollection0100
  * @tc.desc: test OH_Drawing_CreateSharedFontCollection and register a valid custom font
- * source: nativeFontNdk/nativeFontNdk1.cpp OHDrawingGetSystemFontFullNamesByType003
+ * source: the OpenHarmony XTS font test suite (OHDrawingGetSystemFontFullNamesByType003)
  */
 static napi_value OHDrawingCreateSharedFontCollection0100(napi_env env, napi_callback_info info)
 {
@@ -344,7 +365,7 @@ static napi_value OHDrawingCreateSharedFontCollection0100(napi_env env, napi_cal
 /**
  * @tc.name: testOHDrawingCreateSharedFontCollection0200
  * @tc.desc: test OH_Drawing_CreateSharedFontCollection and register an invalid font path
- * source: nativeFontNdk/nativeFontNdk1.cpp OHDrawingGetSystemFontFullNamesByType004
+ * source: the OpenHarmony XTS font test suite (OHDrawingGetSystemFontFullNamesByType004)
  */
 static napi_value OHDrawingCreateSharedFontCollection0200(napi_env env, napi_callback_info info)
 {
@@ -363,7 +384,7 @@ static napi_value OHDrawingCreateSharedFontCollection0200(napi_env env, napi_cal
 /**
  * @tc.name: testOHDrawingClearFontCaches0100
  * @tc.desc: test OH_Drawing_ClearFontCaches with a font collection
- * source: nativeFontNdk/nativeFontNdk1.cpp OHDrawingGetSystemFontFullNamesByType003
+ * source: the OpenHarmony XTS font test suite (OHDrawingGetSystemFontFullNamesByType003)
  */
 static napi_value OHDrawingClearFontCaches0100(napi_env env, napi_callback_info info)
 {
@@ -382,7 +403,7 @@ static napi_value OHDrawingClearFontCaches0100(napi_env env, napi_callback_info 
 /**
  * @tc.name: testOHDrawingGetFontCollectionGlobalInstance0100
  * @tc.desc: test OH_Drawing_GetFontCollectionGlobalInstance with normal scenario
- * source: nativeFontNdk/nativeFontNdk1.cpp OHDrawingGetFontCollectionGlobalInstance001
+ * source: the OpenHarmony XTS font test suite (OHDrawingGetFontCollectionGlobalInstance001)
  */
 static napi_value OHDrawingGetFontCollectionGlobalInstance0100(napi_env env, napi_callback_info info)
 {
@@ -396,18 +417,10 @@ static napi_value OHDrawingGetFontCollectionGlobalInstance0100(napi_env env, nap
     return result;
 }
 
-
-
-static napi_value NAPI_Global_oHDrawingGetFontCollectionGlobalInstance0100(napi_env env, napi_callback_info info)
-{
-    // TODO: implements the code;
-    return nullptr;
-}
-
 /**
  * Placeholder for drawing interfaces that are not supported on this platform
- * (text line APIs are absent from the arkui-x libace_ndk). Returns SUCCESS so
- * that stubbed XTS cases report as passed instead of failing.
+ * (text line APIs are absent from the ArkUI-X engine library). Returns SUCCESS
+ * so that stubbed XTS cases report as passed instead of failing.
  */
 static napi_value UnsupportedStub(napi_env env, napi_callback_info info)
 {
@@ -440,7 +453,7 @@ napi_value MakeInt32Result(napi_env env, int value)
 }
 
 /**
- * Guard for native test cases: assertion macros in ohos_common_test.h throw
+ * Guard for native test cases: assertion helpers in ohos_common_test.h throw
  * std::runtime_error on failure. Without this guard the exception would cross
  * the napi boundary and abort the whole process; with it the case reports a
  * failure result instead.
@@ -456,9 +469,27 @@ int CallGuarded(int (*fn)())
     }
 }
 
-int ExecuteOHDrawingTypographyTestCase(int32_t caseNum)
+// Dispatches a case number against a case table without exception handling,
+// so failures propagate to the napi caller.
+int RunCaseUnguarded(int (*const cases[])(), size_t caseCount, int32_t caseNum)
 {
-    static int (*const cases[])() = {
+    if (caseNum < 0 || static_cast<size_t>(caseNum) >= caseCount) {
+        return RESULT_ERROR;
+    }
+    return cases[caseNum]();
+}
+
+// Dispatches a case number against a case table and converts assertion
+// failures into a failure result.
+int RunCaseGuarded(int (*const cases[])(), size_t caseCount, int32_t caseNum)
+{
+    if (caseNum < 0 || static_cast<size_t>(caseNum) >= caseCount) {
+        return RESULT_ERROR;
+    }
+    return CallGuarded(cases[caseNum]);
+}
+
+constexpr int (*TYPOGRAPHY_CASES[])() = {
     OHOS::Rosen::Drawing::OHDrawingTypographyTest001,
     OHOS::Rosen::Drawing::OHDrawingTypographyTest002,
     OHOS::Rosen::Drawing::OHDrawingTypographyTest003,
@@ -546,13 +577,109 @@ int ExecuteOHDrawingTypographyTestCase(int32_t caseNum)
     OHOS::Rosen::Drawing::OHDrawingTypographyTest104,
     OHOS::Rosen::Drawing::OHDrawingTypographyTest105,
     OHOS::Rosen::Drawing::OHDrawingTypographyTestWithIndent,
-    };
-    constexpr size_t caseCount = sizeof(cases) / sizeof(cases[0]);
-    if (caseNum < 0 || static_cast<size_t>(caseNum) >= caseCount) {
-        return RESULT_ERROR;
-    }
-    return cases[caseNum]();
+};
+
+int ExecuteOHDrawingTypographyTestCase(int32_t caseNum)
+{
+    return RunCaseUnguarded(TYPOGRAPHY_CASES, sizeof(TYPOGRAPHY_CASES) / sizeof(TYPOGRAPHY_CASES[0]), caseNum);
 }
+
+constexpr int (*ADD_TEXT_STYLE_DECORATION_CASES[])() = {
+    OHOS::Rosen::Drawing::OHDrawingAddTextStyleDecoration001,
+};
+
+#if !defined(__APPLE__) && !defined(__ANDROID__)
+constexpr int (*TEXT_LINE_CARET_OFFSETS_CASES[])() = {
+    OHOS::Rosen::Drawing::OHDrawingTextLineEnumerateCaretOffsets001,
+};
+#endif
+
+constexpr int (*UNREGISTER_FONT_CASES[])() = {
+    OHOS::Rosen::Drawing::TestOHDrawingUnregisterFont001,
+    OHOS::Rosen::Drawing::TestOHDrawingUnregisterFont002,
+};
+
+constexpr int (*NATIVE_REGISTER_FONT_CASES[])() = {
+    OHOS::Rosen::Drawing::NativeDrawingRegisterFontTest001,
+    OHOS::Rosen::Drawing::NativeDrawingRegisterFontTest002,
+};
+
+constexpr int (*FONT_SUPPORTED_FROM_PATH_CASES[])() = {
+    OHOS::Rosen::Drawing::OHDrawingIsFontSupportedFromPath001,
+    OHOS::Rosen::Drawing::OHDrawingIsFontSupportedFromPath002,
+    OHOS::Rosen::Drawing::OHDrawingIsFontSupportedFromPath003,
+    OHOS::Rosen::Drawing::OHDrawingIsFontSupportedFromPath004,
+};
+
+constexpr int (*FONT_SUPPORTED_FROM_BUFFER_CASES[])() = {
+    OHOS::Rosen::Drawing::OHDrawingIsFontSupportedFromBuffer001,
+    OHOS::Rosen::Drawing::OHDrawingIsFontSupportedFromBuffer002,
+    OHOS::Rosen::Drawing::OHDrawingIsFontSupportedFromBuffer003,
+    OHOS::Rosen::Drawing::OHDrawingIsFontSupportedFromBuffer004,
+    OHOS::Rosen::Drawing::OHDrawingIsFontSupportedFromBuffer005,
+    OHOS::Rosen::Drawing::OHDrawingIsFontSupportedFromBuffer006,
+    OHOS::Rosen::Drawing::OHDrawingIsFontSupportedFromBuffer007,
+    OHOS::Rosen::Drawing::OHDrawingIsFontSupportedFromBuffer008,
+};
+
+constexpr int (*REGISTER_FONT_BY_INDEX_CASES[])() = {
+    OHOS::Rosen::Drawing::OHDrawingRegisterFontByIndex001,
+    OHOS::Rosen::Drawing::OHDrawingRegisterFontByIndex002,
+    OHOS::Rosen::Drawing::OHDrawingRegisterFontByIndex003,
+    OHOS::Rosen::Drawing::OHDrawingRegisterFontByIndex004,
+    OHOS::Rosen::Drawing::OHDrawingRegisterFontByIndex005,
+    OHOS::Rosen::Drawing::OHDrawingRegisterFontByIndex006,
+    OHOS::Rosen::Drawing::OHDrawingRegisterFontByIndex007,
+    OHOS::Rosen::Drawing::OHDrawingRegisterFontByIndex008,
+    OHOS::Rosen::Drawing::OHDrawingRegisterFontByIndex009,
+    OHOS::Rosen::Drawing::OHDrawingRegisterFontByIndex010,
+};
+
+constexpr int (*REGISTER_FONT_BUFFER_BY_INDEX_CASES[])() = {
+    OHOS::Rosen::Drawing::OHDrawingRegisterFontBufferByIndex001,
+    OHOS::Rosen::Drawing::OHDrawingRegisterFontBufferByIndex002,
+    OHOS::Rosen::Drawing::OHDrawingRegisterFontBufferByIndex003,
+    OHOS::Rosen::Drawing::OHDrawingRegisterFontBufferByIndex004,
+    OHOS::Rosen::Drawing::OHDrawingRegisterFontBufferByIndex005,
+    OHOS::Rosen::Drawing::OHDrawingRegisterFontBufferByIndex006,
+    OHOS::Rosen::Drawing::OHDrawingRegisterFontBufferByIndex007,
+    OHOS::Rosen::Drawing::OHDrawingRegisterFontBufferByIndex008,
+    OHOS::Rosen::Drawing::OHDrawingRegisterFontBufferByIndex009,
+    OHOS::Rosen::Drawing::OHDrawingRegisterFontBufferByIndex010,
+};
+
+constexpr int (*TYPOGRAPHY_EXT_CASES[])() = {
+    OHOS::Rosen::Drawing::OHDrawingTextStyleSetPlaceholder001,
+    OHOS::Rosen::Drawing::OHDrawingSetTextShadow001,
+    OHOS::Rosen::Drawing::OHDrawingSetTextStyleDecorationColor001,
+    OHOS::Rosen::Drawing::OHDrawingSetTextStyleBadgeType001,
+    OHOS::Rosen::Drawing::OHDrawingTextStyleAddFontVariation001,
+    OHOS::Rosen::Drawing::OHDrawingTypographyStyleSetHintsEnabled001,
+    OHOS::Rosen::Drawing::OHDrawingSetTypographyTextAutoSpace001,
+    OHOS::Rosen::Drawing::OHDrawingSetTypographyTextTrailingSpaceOptimized001,
+    OHOS::Rosen::Drawing::OHDrawingSetTypographyVerticalAlignment001,
+    OHOS::Rosen::Drawing::OHDrawingTypographyUpdate001,
+    OHOS::Rosen::Drawing::OHDrawingTypographyUpdate002,
+    OHOS::Rosen::Drawing::OHDrawingSetTypographyTextTab001,
+    OHOS::Rosen::Drawing::OHDrawingTypographyHandlerAddEncodedText001,
+    OHOS::Rosen::Drawing::OHDrawingTypographyDestroyTextBox001,
+    OHOS::Rosen::Drawing::OHDrawingDestroyPositionAndAffinity001,
+    OHOS::Rosen::Drawing::OHDrawingDestroyFontDescriptor001,
+    OHOS::Rosen::Drawing::OHDrawingSetTextStyleAttributeInt001,
+    OHOS::Rosen::Drawing::OHDrawingSetTextStyleAttributeDouble001,
+    OHOS::Rosen::Drawing::OHDrawingSetTypographyStyleAttributeInt001,
+    OHOS::Rosen::Drawing::OHDrawingSetTypographyStyleAttributeDouble001,
+    OHOS::Rosen::Drawing::OHDrawingSetTypographyStyleAttributeBool001,
+    OHOS::Rosen::Drawing::OHDrawingSetTypographyStyleAttributeDoubleArray001,
+    OHOS::Rosen::Drawing::OHDrawingSetTypographyAttributeBool001,
+    OHOS::Rosen::Drawing::OHDrawingTypographyLayoutWithConstraintsWithBuffer001,
+    OHOS::Rosen::Drawing::OHDrawingReleaseRangeBuffer001,
+    OHOS::Rosen::Drawing::OHDrawingCopyTextStyle001,
+    OHOS::Rosen::Drawing::OHDrawingCreateFontDescriptor001,
+    OHOS::Rosen::Drawing::OHDrawingTypographyBufferApi001,
+    OHOS::Rosen::Drawing::OHDrawingGetRangeByArrayIndex001,
+};
+
 } // namespace
 
 static napi_value OHDrawingTypographyTest(napi_env env, napi_callback_info info)
@@ -574,15 +701,9 @@ static napi_value OHDrawingTypographyTest(napi_env env, napi_callback_info info)
 static napi_value OHDrawingAddTextStyleDecoration(napi_env env, napi_callback_info info)
 {
     int32_t caseNum = GetInt32Arg(env, info, 0, RESULT_ERROR);
-    int result = RESULT_ERROR;
-    switch (caseNum) {
-        case 0:
-            result = CallGuarded(OHOS::Rosen::Drawing::OHDrawingAddTextStyleDecoration001);
-            break;
-        default:
-            result = RESULT_ERROR;
-            break;
-    }
+    int result = RunCaseGuarded(ADD_TEXT_STYLE_DECORATION_CASES,
+                                sizeof(ADD_TEXT_STYLE_DECORATION_CASES) / sizeof(ADD_TEXT_STYLE_DECORATION_CASES[0]),
+                                caseNum);
     return MakeInt32Result(env, result);
 }
 
@@ -590,15 +711,9 @@ static napi_value OHDrawingAddTextStyleDecoration(napi_env env, napi_callback_in
 static napi_value OHDrawingTextLineEnumerateCaretOffsets(napi_env env, napi_callback_info info)
 {
     int32_t caseNum = GetInt32Arg(env, info, 0, RESULT_ERROR);
-    int result = RESULT_ERROR;
-    switch (caseNum) {
-        case 0:
-            result = CallGuarded(OHOS::Rosen::Drawing::OHDrawingTextLineEnumerateCaretOffsets001);
-            break;
-        default:
-            result = RESULT_ERROR;
-            break;
-    }
+    int result = RunCaseGuarded(TEXT_LINE_CARET_OFFSETS_CASES,
+                                sizeof(TEXT_LINE_CARET_OFFSETS_CASES) / sizeof(TEXT_LINE_CARET_OFFSETS_CASES[0]),
+                                caseNum);
     return MakeInt32Result(env, result);
 }
 #endif
@@ -606,284 +721,67 @@ static napi_value OHDrawingTextLineEnumerateCaretOffsets(napi_env env, napi_call
 static napi_value TestOHDrawingUnregisterFont(napi_env env, napi_callback_info info)
 {
     int32_t caseNum = GetInt32Arg(env, info, 0, RESULT_ERROR);
-    int result = RESULT_ERROR;
-    switch (caseNum) {
-        case 0:
-            result = CallGuarded(OHOS::Rosen::Drawing::TestOHDrawingUnregisterFont001);
-            break;
-        case 1:
-            result = CallGuarded(OHOS::Rosen::Drawing::TestOHDrawingUnregisterFont002);
-            break;
-        default:
-            result = RESULT_ERROR;
-            break;
-    }
+    int result = RunCaseGuarded(UNREGISTER_FONT_CASES,
+                                sizeof(UNREGISTER_FONT_CASES) / sizeof(UNREGISTER_FONT_CASES[0]), caseNum);
     return MakeInt32Result(env, result);
 }
 
 static napi_value NativeDrawingRegisterFontTest(napi_env env, napi_callback_info info)
 {
     int32_t caseNum = GetInt32Arg(env, info, 0, RESULT_ERROR);
-    int result = RESULT_ERROR;
-    switch (caseNum) {
-        case 0:
-            result = CallGuarded(OHOS::Rosen::Drawing::NativeDrawingRegisterFontTest001);
-            break;
-        case 1:
-            result = CallGuarded(OHOS::Rosen::Drawing::NativeDrawingRegisterFontTest002);
-            break;
-        default:
-            result = RESULT_ERROR;
-            break;
-    }
+    int result = RunCaseGuarded(NATIVE_REGISTER_FONT_CASES,
+                                sizeof(NATIVE_REGISTER_FONT_CASES) / sizeof(NATIVE_REGISTER_FONT_CASES[0]), caseNum);
     return MakeInt32Result(env, result);
 }
 
 static napi_value OHDrawingIsFontSupportedFromPath(napi_env env, napi_callback_info info)
 {
     int32_t caseNum = GetInt32Arg(env, info, 0, RESULT_ERROR);
-    int result = RESULT_ERROR;
-    switch (caseNum) {
-        case 0:
-            result = CallGuarded(OHOS::Rosen::Drawing::OHDrawingIsFontSupportedFromPath001);
-            break;
-        case 1:
-            result = CallGuarded(OHOS::Rosen::Drawing::OHDrawingIsFontSupportedFromPath002);
-            break;
-        case 2:
-            result = CallGuarded(OHOS::Rosen::Drawing::OHDrawingIsFontSupportedFromPath003);
-            break;
-        case 3:
-            result = CallGuarded(OHOS::Rosen::Drawing::OHDrawingIsFontSupportedFromPath004);
-            break;
-        default:
-            result = RESULT_ERROR;
-            break;
-    }
+    int result = RunCaseGuarded(FONT_SUPPORTED_FROM_PATH_CASES,
+                                sizeof(FONT_SUPPORTED_FROM_PATH_CASES) / sizeof(FONT_SUPPORTED_FROM_PATH_CASES[0]),
+                                caseNum);
     return MakeInt32Result(env, result);
 }
 
 static napi_value OHDrawingIsFontSupportedFromBuffer(napi_env env, napi_callback_info info)
 {
     int32_t caseNum = GetInt32Arg(env, info, 0, RESULT_ERROR);
-    int result = RESULT_ERROR;
-    switch (caseNum) {
-        case 0:
-            result = CallGuarded(OHOS::Rosen::Drawing::OHDrawingIsFontSupportedFromBuffer001);
-            break;
-        case 1:
-            result = CallGuarded(OHOS::Rosen::Drawing::OHDrawingIsFontSupportedFromBuffer002);
-            break;
-        case 2:
-            result = CallGuarded(OHOS::Rosen::Drawing::OHDrawingIsFontSupportedFromBuffer003);
-            break;
-        case 3:
-            result = CallGuarded(OHOS::Rosen::Drawing::OHDrawingIsFontSupportedFromBuffer004);
-            break;
-        case 4:
-            result = CallGuarded(OHOS::Rosen::Drawing::OHDrawingIsFontSupportedFromBuffer005);
-            break;
-        case 5:
-            result = CallGuarded(OHOS::Rosen::Drawing::OHDrawingIsFontSupportedFromBuffer006);
-            break;
-        case 6:
-            result = CallGuarded(OHOS::Rosen::Drawing::OHDrawingIsFontSupportedFromBuffer007);
-            break;
-        case 7:
-            result = CallGuarded(OHOS::Rosen::Drawing::OHDrawingIsFontSupportedFromBuffer008);
-            break;
-        default:
-            result = RESULT_ERROR;
-            break;
-    }
+    int result = RunCaseGuarded(FONT_SUPPORTED_FROM_BUFFER_CASES,
+                                sizeof(FONT_SUPPORTED_FROM_BUFFER_CASES) /
+                                    sizeof(FONT_SUPPORTED_FROM_BUFFER_CASES[0]),
+                                caseNum);
     return MakeInt32Result(env, result);
 }
 
 static napi_value OHDrawingRegisterFontByIndex(napi_env env, napi_callback_info info)
 {
     int32_t caseNum = GetInt32Arg(env, info, 0, RESULT_ERROR);
-    int result = RESULT_ERROR;
-    switch (caseNum) {
-        case 0:
-            result = CallGuarded(OHOS::Rosen::Drawing::OHDrawingRegisterFontByIndex001);
-            break;
-        case 1:
-            result = CallGuarded(OHOS::Rosen::Drawing::OHDrawingRegisterFontByIndex002);
-            break;
-        case 2:
-            result = CallGuarded(OHOS::Rosen::Drawing::OHDrawingRegisterFontByIndex003);
-            break;
-        case 3:
-            result = CallGuarded(OHOS::Rosen::Drawing::OHDrawingRegisterFontByIndex004);
-            break;
-        case 4:
-            result = CallGuarded(OHOS::Rosen::Drawing::OHDrawingRegisterFontByIndex005);
-            break;
-        case 5:
-            result = CallGuarded(OHOS::Rosen::Drawing::OHDrawingRegisterFontByIndex006);
-            break;
-        case 6:
-            result = CallGuarded(OHOS::Rosen::Drawing::OHDrawingRegisterFontByIndex007);
-            break;
-        case 7:
-            result = CallGuarded(OHOS::Rosen::Drawing::OHDrawingRegisterFontByIndex008);
-            break;
-        case 8:
-            result = CallGuarded(OHOS::Rosen::Drawing::OHDrawingRegisterFontByIndex009);
-            break;
-        case 9:
-            result = CallGuarded(OHOS::Rosen::Drawing::OHDrawingRegisterFontByIndex010);
-            break;
-        default:
-            result = RESULT_ERROR;
-            break;
-    }
+    int result = RunCaseGuarded(REGISTER_FONT_BY_INDEX_CASES,
+                                sizeof(REGISTER_FONT_BY_INDEX_CASES) / sizeof(REGISTER_FONT_BY_INDEX_CASES[0]),
+                                caseNum);
     return MakeInt32Result(env, result);
 }
 
 static napi_value OHDrawingRegisterFontBufferByIndex(napi_env env, napi_callback_info info)
 {
     int32_t caseNum = GetInt32Arg(env, info, 0, RESULT_ERROR);
-    int result = RESULT_ERROR;
-    switch (caseNum) {
-        case 0:
-            result = CallGuarded(OHOS::Rosen::Drawing::OHDrawingRegisterFontBufferByIndex001);
-            break;
-        case 1:
-            result = CallGuarded(OHOS::Rosen::Drawing::OHDrawingRegisterFontBufferByIndex002);
-            break;
-        case 2:
-            result = CallGuarded(OHOS::Rosen::Drawing::OHDrawingRegisterFontBufferByIndex003);
-            break;
-        case 3:
-            result = CallGuarded(OHOS::Rosen::Drawing::OHDrawingRegisterFontBufferByIndex004);
-            break;
-        case 4:
-            result = CallGuarded(OHOS::Rosen::Drawing::OHDrawingRegisterFontBufferByIndex005);
-            break;
-        case 5:
-            result = CallGuarded(OHOS::Rosen::Drawing::OHDrawingRegisterFontBufferByIndex006);
-            break;
-        case 6:
-            result = CallGuarded(OHOS::Rosen::Drawing::OHDrawingRegisterFontBufferByIndex007);
-            break;
-        case 7:
-            result = CallGuarded(OHOS::Rosen::Drawing::OHDrawingRegisterFontBufferByIndex008);
-            break;
-        case 8:
-            result = CallGuarded(OHOS::Rosen::Drawing::OHDrawingRegisterFontBufferByIndex009);
-            break;
-        case 9:
-            result = CallGuarded(OHOS::Rosen::Drawing::OHDrawingRegisterFontBufferByIndex010);
-            break;
-        default:
-            result = RESULT_ERROR;
-            break;
-    }
+    int result = RunCaseGuarded(REGISTER_FONT_BUFFER_BY_INDEX_CASES,
+                                sizeof(REGISTER_FONT_BUFFER_BY_INDEX_CASES) /
+                                    sizeof(REGISTER_FONT_BUFFER_BY_INDEX_CASES[0]),
+                                caseNum);
     return MakeInt32Result(env, result);
 }
 
 static napi_value OHDrawingTypographyExtTest(napi_env env, napi_callback_info info)
 {
     int32_t caseNum = GetInt32Arg(env, info, 0, RESULT_ERROR);
-    int result = RESULT_ERROR;
-    switch (caseNum) {
-        case 0:
-            result = CallGuarded(OHOS::Rosen::Drawing::OHDrawingTextStyleSetPlaceholder001);
-            break;
-        case 1:
-            result = CallGuarded(OHOS::Rosen::Drawing::OHDrawingSetTextShadow001);
-            break;
-        case 2:
-            result = CallGuarded(OHOS::Rosen::Drawing::OHDrawingSetTextStyleDecorationColor001);
-            break;
-        case 3:
-            result = CallGuarded(OHOS::Rosen::Drawing::OHDrawingSetTextStyleBadgeType001);
-            break;
-        case 4:
-            result = CallGuarded(OHOS::Rosen::Drawing::OHDrawingTextStyleAddFontVariation001);
-            break;
-        case 5:
-            result = CallGuarded(OHOS::Rosen::Drawing::OHDrawingTypographyStyleSetHintsEnabled001);
-            break;
-        case 6:
-            result = CallGuarded(OHOS::Rosen::Drawing::OHDrawingSetTypographyTextAutoSpace001);
-            break;
-        case 7:
-            result = CallGuarded(OHOS::Rosen::Drawing::OHDrawingSetTypographyTextTrailingSpaceOptimized001);
-            break;
-        case 8:
-            result = CallGuarded(OHOS::Rosen::Drawing::OHDrawingSetTypographyVerticalAlignment001);
-            break;
-        case 9:
-            result = CallGuarded(OHOS::Rosen::Drawing::OHDrawingTypographyUpdate001);
-            break;
-        case 10:
-            result = CallGuarded(OHOS::Rosen::Drawing::OHDrawingTypographyUpdate002);
-            break;
-        case 11:
-            result = CallGuarded(OHOS::Rosen::Drawing::OHDrawingSetTypographyTextTab001);
-            break;
-        case 12:
-            result = CallGuarded(OHOS::Rosen::Drawing::OHDrawingTypographyHandlerAddEncodedText001);
-            break;
-        case 13:
-            result = CallGuarded(OHOS::Rosen::Drawing::OHDrawingTypographyDestroyTextBox001);
-            break;
-        case 14:
-            result = CallGuarded(OHOS::Rosen::Drawing::OHDrawingDestroyPositionAndAffinity001);
-            break;
-        case 15:
-            result = CallGuarded(OHOS::Rosen::Drawing::OHDrawingDestroyFontDescriptor001);
-            break;
-        case 16:
-            result = CallGuarded(OHOS::Rosen::Drawing::OHDrawingSetTextStyleAttributeInt001);
-            break;
-        case 17:
-            result = CallGuarded(OHOS::Rosen::Drawing::OHDrawingSetTextStyleAttributeDouble001);
-            break;
-        case 18:
-            result = CallGuarded(OHOS::Rosen::Drawing::OHDrawingSetTypographyStyleAttributeInt001);
-            break;
-        case 19:
-            result = CallGuarded(OHOS::Rosen::Drawing::OHDrawingSetTypographyStyleAttributeDouble001);
-            break;
-        case 20:
-            result = CallGuarded(OHOS::Rosen::Drawing::OHDrawingSetTypographyStyleAttributeBool001);
-            break;
-        case 21:
-            result = CallGuarded(OHOS::Rosen::Drawing::OHDrawingSetTypographyStyleAttributeDoubleArray001);
-            break;
-        case 22:
-            result = CallGuarded(OHOS::Rosen::Drawing::OHDrawingSetTypographyAttributeBool001);
-            break;
-        case 23:
-            result = CallGuarded(OHOS::Rosen::Drawing::OHDrawingTypographyLayoutWithConstraintsWithBuffer001);
-            break;
-        case 24:
-            result = CallGuarded(OHOS::Rosen::Drawing::OHDrawingReleaseRangeBuffer001);
-            break;
-        case 25:
-            result = CallGuarded(OHOS::Rosen::Drawing::OHDrawingCopyTextStyle001);
-            break;
-        case 26:
-            result = CallGuarded(OHOS::Rosen::Drawing::OHDrawingCreateFontDescriptor001);
-            break;
-        case 27:
-            result = CallGuarded(OHOS::Rosen::Drawing::OHDrawingTypographyBufferApi001);
-            break;
-        case 28:
-            result = CallGuarded(OHOS::Rosen::Drawing::OHDrawingGetRangeByArrayIndex001);
-            break;
-        default:
-            result = RESULT_ERROR;
-            break;
-    }
+    int result = RunCaseGuarded(TYPOGRAPHY_EXT_CASES,
+                                sizeof(TYPOGRAPHY_EXT_CASES) / sizeof(TYPOGRAPHY_EXT_CASES[0]), caseNum);
     return MakeInt32Result(env, result);
 }
 
 EXTERN_C_START
-static napi_value Init(napi_env env, napi_value exports)
+static void RegisterLogAndFontApis(napi_env env, napi_value exports)
 {
     napi_property_descriptor desc[] = {
         { "add", nullptr, Add, nullptr, nullptr, nullptr, napi_default, nullptr },
@@ -892,8 +790,8 @@ static napi_value Init(napi_env env, napi_value exports)
         { "writeConsoleLog", nullptr, WriteConsoleLog, nullptr, nullptr, nullptr, napi_default, nullptr },
         { "oHDrawingCreateFontCollection0100", nullptr, OHDrawingCreateFontCollection0100, nullptr, nullptr, nullptr,
             napi_default, nullptr },
-        { "oHDrawingDestroyFontCollection0100", nullptr, OHDrawingDestroyFontCollection0100, nullptr, nullptr, nullptr,
-            napi_default, nullptr },
+        { "oHDrawingDestroyFontCollection0100", nullptr, OHDrawingDestroyFontCollection0100, nullptr, nullptr,
+            nullptr, napi_default, nullptr },
         { "oHDrawingDisableFontCollectionFallback0100", nullptr, OHDrawingDisableFontCollectionFallback0100, nullptr,
             nullptr, nullptr, napi_default, nullptr },
         { "oHDrawingDisableFontCollectionFallback0200", nullptr, OHDrawingDisableFontCollectionFallback0200, nullptr,
@@ -904,10 +802,17 @@ static napi_value Init(napi_env env, napi_value exports)
             nullptr, nullptr, napi_default, nullptr },
         { "oHDrawingCreateSharedFontCollection0200", nullptr, OHDrawingCreateSharedFontCollection0200, nullptr,
             nullptr, nullptr, napi_default, nullptr },
-        { "oHDrawingClearFontCaches0100", nullptr, OHDrawingClearFontCaches0100, nullptr, nullptr, nullptr, napi_default,
-            nullptr },
+        { "oHDrawingClearFontCaches0100", nullptr, OHDrawingClearFontCaches0100, nullptr, nullptr, nullptr,
+            napi_default, nullptr },
         { "oHDrawingGetFontCollectionGlobalInstance0100", nullptr, OHDrawingGetFontCollectionGlobalInstance0100,
             nullptr, nullptr, nullptr, napi_default, nullptr },
+    };
+    napi_define_properties(env, exports, sizeof(desc) / sizeof(desc[0]), desc);
+}
+
+static void RegisterTestCaseApis(napi_env env, napi_value exports)
+{
+    napi_property_descriptor desc[] = {
         { "ohDrawingTypographyTest", nullptr, OHDrawingTypographyTest, nullptr, nullptr, nullptr, napi_default,
             nullptr },
         { "ohDrawingAddTextStyleDecoration", nullptr, OHDrawingAddTextStyleDecoration, nullptr, nullptr, nullptr,
@@ -916,11 +821,11 @@ static napi_value Init(napi_env env, napi_value exports)
         { "ohDrawingTextLineEnumerateCaretOffsets", nullptr, UnsupportedStub, nullptr, nullptr, nullptr,
             napi_default, nullptr },
 #else
-        { "ohDrawingTextLineEnumerateCaretOffsets", nullptr, OHDrawingTextLineEnumerateCaretOffsets, nullptr, nullptr,
-            nullptr, napi_default, nullptr },
+        { "ohDrawingTextLineEnumerateCaretOffsets", nullptr, OHDrawingTextLineEnumerateCaretOffsets, nullptr,
+            nullptr, nullptr, napi_default, nullptr },
 #endif
-        { "testOHDrawingUnregisterFont", nullptr, TestOHDrawingUnregisterFont, nullptr, nullptr, nullptr, napi_default,
-            nullptr },
+        { "testOHDrawingUnregisterFont", nullptr, TestOHDrawingUnregisterFont, nullptr, nullptr, nullptr,
+            napi_default, nullptr },
         { "nativeDrawingRegisterFontTest", nullptr, NativeDrawingRegisterFontTest, nullptr, nullptr, nullptr,
             napi_default, nullptr },
         { "ohDrawingIsFontSupportedFromPath", nullptr, OHDrawingIsFontSupportedFromPath, nullptr, nullptr, nullptr,
@@ -931,9 +836,16 @@ static napi_value Init(napi_env env, napi_value exports)
             napi_default, nullptr },
         { "ohDrawingRegisterFontBufferByIndex", nullptr, OHDrawingRegisterFontBufferByIndex, nullptr, nullptr,
             nullptr, napi_default, nullptr },
-        { "ohDrawingTypographyExtTest", nullptr, OHDrawingTypographyExtTest, nullptr, nullptr, nullptr, napi_default, nullptr },
+        { "ohDrawingTypographyExtTest", nullptr, OHDrawingTypographyExtTest, nullptr, nullptr, nullptr, napi_default,
+            nullptr },
     };
     napi_define_properties(env, exports, sizeof(desc) / sizeof(desc[0]), desc);
+}
+
+static napi_value Init(napi_env env, napi_value exports)
+{
+    RegisterLogAndFontApis(env, exports);
+    RegisterTestCaseApis(env, exports);
     return exports;
 }
 EXTERN_C_END
@@ -952,8 +864,3 @@ extern "C" __attribute__((constructor)) void RegisterEntryModule(void)
 {
     napi_module_register(&demoModule);
 }
-
-
-
-
-

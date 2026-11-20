@@ -15,6 +15,7 @@
 **/project.xcworkspace
 **/xcuserdata
 /.arkui-x/android/app/libs/*
-/.arkui-x/android/app/src/main/assets
+/.arkui-x/android/app/src/main/assets/*
+!/.arkui-x/android/app/src/main/assets/test_font.ttf
 /.arkui-x/ios/arkui-x
 /.arkui-x/ios/frameworks

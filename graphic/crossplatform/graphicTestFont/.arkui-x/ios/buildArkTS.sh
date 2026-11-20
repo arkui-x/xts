@@ -11,9 +11,9 @@ if [ "$scriptBuildFlag" = "false" ]; then
   exit 0
 fi
 
-project_path="/Users/a974386/Desktop/graphicTestFont"
+project_path="$(cd "$(dirname "$0")/../.." && pwd)"
 ohpm_path="/Applications/deveco-studio.app/Contents/tools/ohpm/bin/ohpm"
-arkuiXSdkPath="/Users/a974386/Library/ArkUI-X/Sdk/26.0.0/arkui-x"
+arkuiXSdkPath="$HOME/Library/ArkUI-X/Sdk/26.0.0/arkui-x"
 
 # You can change the module name you want to compile.
 moduleLists=entry

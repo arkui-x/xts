@@ -11,9 +11,9 @@ if "%isAceBuildFlag%" == "true" goto :eof
 set scriptBuildFlag=true
 if "%scriptBuildFlag%" == "false" goto :eof
 
-set project_path=/Users/a974386/Desktop/graphicTestFont
-set ohpm_path=/Applications/deveco-studio.app/Contents/tools/ohpm/bin/ohpm
-set arkuiXSdkPath=/Users/a974386/Library/ArkUI-X/Sdk/26.0.0/arkui-x
+for %%i in ("%~dp0..\..") do set "project_path=%%~fi"
+set "ohpm_path=C:\Program Files\Huawei\DevEco Studio\tools\ohpm\bin\ohpm.bat"
+set "arkuiXSdkPath=%USERPROFILE%\AppData\Local\ArkUI-X\Sdk\26.0.0\arkui-x"
 
 @REM You can change the module name you want to compile.
 set moduleLists=entry

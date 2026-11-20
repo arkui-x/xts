@@ -17,6 +17,9 @@ import static org.junit.Assert.*;
  */
 @RunWith(AndroidJUnit4.class)
 public class ExampleInstrumentedTest {
+    /**
+     * Verifies that the application package name matches the expected value.
+     */
     @Test
     public void useAppContext() {
         // Context of the app under test.

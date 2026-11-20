@@ -1,4 +1,4 @@
-/*
+﻿/*
  * Copyright (c) 2026 Huawei Device Co., Ltd.
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -29,7 +29,7 @@ import testNapi from 'libentry.so';
  * libentry "writeConsoleLog" bridge. On some vendor ROMs (e.g. ColorOS) the
  * per-process log quota silently drops lines once it is exhausted, so the
  * bridge keeps the report compact and re-emits the final summary in a fresh
- * quota window to guarantee that "ace test apk" receives it.
+ * quota window to guarantee that "ace test runner" receives it.
  */
 class ConsoleLogDelegator {
     private delegator: AbilityDelegatorRegistry.AbilityDelegator;
@@ -104,7 +104,8 @@ export default class TestAbility extends UIAbility {
         hilog.info(0x0000, 'testTag', '%{public}s', 'TestAbility onWindowStageCreate');
         windowStage.loadContent('testability/pages/Index', (err, data) => {
             if (err.code) {
-                hilog.error(0x0000, 'testTag', 'Failed to load the content. Cause: %{public}s', JSON.stringify(err) ?? '');
+                hilog.error(0x0000, 'testTag', 'Failed to load the content. Cause: %{public}s',
+                JSON.stringify(err) ?? '');
                 return;
             }
             hilog.info(0x0000, 'testTag', 'Succeeded in loading the content. Data: %{public}s',

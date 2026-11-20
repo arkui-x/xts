@@ -35,8 +35,8 @@ extern "C" {
 OH_Drawing_Array* OH_Drawing_TypographyGetTextLines(OH_Drawing_Typography* typography);
 void OH_Drawing_DestroyTextLines(OH_Drawing_Array* lines);
 OH_Drawing_TextLine* OH_Drawing_GetTextLineByIndex(OH_Drawing_Array* lines, size_t index);
-typedef bool (*Drawing_CaretOffsetsCallback)(double offset, int32_t index, bool leadingEdge);
-void OH_Drawing_TextLineEnumerateCaretOffsets(OH_Drawing_TextLine* line, Drawing_CaretOffsetsCallback callback);
+typedef bool (*DrawingCaretOffsetsCallback)(double offset, int32_t index, bool leadingEdge);
+void OH_Drawing_TextLineEnumerateCaretOffsets(OH_Drawing_TextLine* line, DrawingCaretOffsetsCallback callback);
 }
 #endif // __APPLE__
 
@@ -187,7 +187,7 @@ struct OHDrawingTypographyTestContext {
 // drawing_register_font.h test functions
 int NativeDrawingRegisterFontTest001();
 int NativeDrawingRegisterFontTest002();
-// drawing_register_font.h API 23 test functions (ported from nativeFontNdk/NativeFontNdk5Test.cpp)
+// drawing_register_font.h API 23 test functions (ported from the OpenHarmony XTS font test suite)
 int OHDrawingIsFontSupportedFromPath001();
 int OHDrawingIsFontSupportedFromPath002();
 int OHDrawingIsFontSupportedFromPath003();
