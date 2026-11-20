@@ -1,5 +1,6 @@
 package com.arkuiX.myapplication.font;
 
+import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
@@ -60,7 +61,7 @@ public class EntryEntryAbilityActivity extends StageActivity {
         try {
             startActivity(forward);
             Log.e(LOG_TAG, "forwarded to Entry_testTestAbilityActivity");
-        } catch (RuntimeException e) {
+        } catch (ActivityNotFoundException e) {
             Log.e(LOG_TAG, "forward to test activity failed: " + e);
             return;
         }

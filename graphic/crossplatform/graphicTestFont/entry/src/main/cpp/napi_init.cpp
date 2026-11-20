@@ -489,7 +489,7 @@ int RunCaseGuarded(int (*const cases[])(), size_t caseCount, int32_t caseNum)
     return CallGuarded(cases[caseNum]);
 }
 
-constexpr int (*TYPOGRAPHY_CASES[])() = {
+static constexpr int (*TYPOGRAPHY_CASES[])() = {
     OHOS::Rosen::Drawing::OHDrawingTypographyTest001,
     OHOS::Rosen::Drawing::OHDrawingTypographyTest002,
     OHOS::Rosen::Drawing::OHDrawingTypographyTest003,
@@ -584,34 +584,34 @@ int ExecuteOHDrawingTypographyTestCase(int32_t caseNum)
     return RunCaseUnguarded(TYPOGRAPHY_CASES, sizeof(TYPOGRAPHY_CASES) / sizeof(TYPOGRAPHY_CASES[0]), caseNum);
 }
 
-constexpr int (*ADD_TEXT_STYLE_DECORATION_CASES[])() = {
+static constexpr int (*ADD_TEXT_STYLE_DECORATION_CASES[])() = {
     OHOS::Rosen::Drawing::OHDrawingAddTextStyleDecoration001,
 };
 
 #if !defined(__APPLE__) && !defined(__ANDROID__)
-constexpr int (*TEXT_LINE_CARET_OFFSETS_CASES[])() = {
+static constexpr int (*TEXT_LINE_CARET_OFFSETS_CASES[])() = {
     OHOS::Rosen::Drawing::OHDrawingTextLineEnumerateCaretOffsets001,
 };
 #endif
 
-constexpr int (*UNREGISTER_FONT_CASES[])() = {
+static constexpr int (*UNREGISTER_FONT_CASES[])() = {
     OHOS::Rosen::Drawing::TestOHDrawingUnregisterFont001,
     OHOS::Rosen::Drawing::TestOHDrawingUnregisterFont002,
 };
 
-constexpr int (*NATIVE_REGISTER_FONT_CASES[])() = {
+static constexpr int (*NATIVE_REGISTER_FONT_CASES[])() = {
     OHOS::Rosen::Drawing::NativeDrawingRegisterFontTest001,
     OHOS::Rosen::Drawing::NativeDrawingRegisterFontTest002,
 };
 
-constexpr int (*FONT_SUPPORTED_FROM_PATH_CASES[])() = {
+static constexpr int (*FONT_SUPPORTED_FROM_PATH_CASES[])() = {
     OHOS::Rosen::Drawing::OHDrawingIsFontSupportedFromPath001,
     OHOS::Rosen::Drawing::OHDrawingIsFontSupportedFromPath002,
     OHOS::Rosen::Drawing::OHDrawingIsFontSupportedFromPath003,
     OHOS::Rosen::Drawing::OHDrawingIsFontSupportedFromPath004,
 };
 
-constexpr int (*FONT_SUPPORTED_FROM_BUFFER_CASES[])() = {
+static constexpr int (*FONT_SUPPORTED_FROM_BUFFER_CASES[])() = {
     OHOS::Rosen::Drawing::OHDrawingIsFontSupportedFromBuffer001,
     OHOS::Rosen::Drawing::OHDrawingIsFontSupportedFromBuffer002,
     OHOS::Rosen::Drawing::OHDrawingIsFontSupportedFromBuffer003,
@@ -622,7 +622,7 @@ constexpr int (*FONT_SUPPORTED_FROM_BUFFER_CASES[])() = {
     OHOS::Rosen::Drawing::OHDrawingIsFontSupportedFromBuffer008,
 };
 
-constexpr int (*REGISTER_FONT_BY_INDEX_CASES[])() = {
+static constexpr int (*REGISTER_FONT_BY_INDEX_CASES[])() = {
     OHOS::Rosen::Drawing::OHDrawingRegisterFontByIndex001,
     OHOS::Rosen::Drawing::OHDrawingRegisterFontByIndex002,
     OHOS::Rosen::Drawing::OHDrawingRegisterFontByIndex003,
@@ -635,7 +635,7 @@ constexpr int (*REGISTER_FONT_BY_INDEX_CASES[])() = {
     OHOS::Rosen::Drawing::OHDrawingRegisterFontByIndex010,
 };
 
-constexpr int (*REGISTER_FONT_BUFFER_BY_INDEX_CASES[])() = {
+static constexpr int (*REGISTER_FONT_BUFFER_BY_INDEX_CASES[])() = {
     OHOS::Rosen::Drawing::OHDrawingRegisterFontBufferByIndex001,
     OHOS::Rosen::Drawing::OHDrawingRegisterFontBufferByIndex002,
     OHOS::Rosen::Drawing::OHDrawingRegisterFontBufferByIndex003,
@@ -648,7 +648,7 @@ constexpr int (*REGISTER_FONT_BUFFER_BY_INDEX_CASES[])() = {
     OHOS::Rosen::Drawing::OHDrawingRegisterFontBufferByIndex010,
 };
 
-constexpr int (*TYPOGRAPHY_EXT_CASES[])() = {
+static constexpr int (*TYPOGRAPHY_EXT_CASES[])() = {
     OHOS::Rosen::Drawing::OHDrawingTextStyleSetPlaceholder001,
     OHOS::Rosen::Drawing::OHDrawingSetTextShadow001,
     OHOS::Rosen::Drawing::OHDrawingSetTextStyleDecorationColor001,

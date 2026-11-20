@@ -42,15 +42,28 @@
 namespace OHOS {
 namespace Rosen {
 namespace Drawing {
+static char g_existFontPath[512] = {0};
+
+static void InitExistFontPath()
+{
+    if (g_existFontPath[0] != '\0') {
+        return;
+    }
 #if defined(__APPLE__) || defined(__ANDROID__)
-// Use the test font bundled with the app instead of the OHOS system font path.
-static std::string g_existFontPathStr = GetBundledTestFontPath();
+    // Use the test font bundled with the app instead of the OHOS system font path.
+    const std::string fontPath = GetBundledTestFontPath();
 #else
-static std::string g_existFontPathStr = std::string("/system/fonts/") + GetSystemDefaultFont(true) + ".ttf";
+    const std::string fontPath = std::string("/system/fonts/") + GetSystemDefaultFont(true) + ".ttf";
 #endif
+    if (fontPath.length() < sizeof(g_existFontPath)) {
+        (void)memcpy(g_existFontPath, fontPath.c_str(), fontPath.length() + 1);
+    }
+}
+
 const char* GetExistFontPath()
 {
-    return g_existFontPathStr.c_str();
+    InitExistFontPath();
+    return g_existFontPath;
 }
 
 /**

@@ -15,6 +15,7 @@
 
 #include <cstdio>
 #include <cstdint>
+#include <cstring>
 #include <fstream>
 
 #include <native_drawing/drawing_error_code.h>
@@ -44,7 +45,7 @@ const char *FONT_PATH = "/data/Roboto-Black.ttf";
 // Constants for API 23 register-font tests (ported from the OpenHarmony XTS font test suite)
 #if defined(__APPLE__) || defined(__ANDROID__)
 // Use the test font bundled with the app instead of the OHOS system font path.
-static std::string g_testFontPathStr = GetBundledTestFontPath();
+static char g_testFontPath[512] = {0};
 #else
 constexpr const char *SYSTEM_TEST_FONT_PATH = "/system/fonts/HarmonyOS_Sans.ttf";
 #endif
@@ -69,7 +70,13 @@ constexpr size_t LARGE_BUFFER_SIZE = 1024 * 1024; // 1MB
 #if defined(__APPLE__) || defined(__ANDROID__)
 const char *GetTestFontPath()
 {
-    return g_testFontPathStr.c_str();
+    if (g_testFontPath[0] == '\0') {
+        const std::string fontPath = GetBundledTestFontPath();
+        if (fontPath.length() < sizeof(g_testFontPath)) {
+            (void)memcpy(g_testFontPath, fontPath.c_str(), fontPath.length() + 1);
+        }
+    }
+    return g_testFontPath;
 }
 #else
 const char *GetTestFontPath()
@@ -78,7 +85,7 @@ const char *GetTestFontPath()
 }
 #endif
 
-inline bool ReadFontFile(uint8_t **buffer, size_t *bufferSize)
+bool ReadFontFile(uint8_t **buffer, size_t *bufferSize)
 {
     FILE *fontFile = fopen(GetTestFontPath(), "rb");
     if (fontFile == nullptr) {
