@@ -1,0 +1,25 @@
+﻿export const add: (a: number, b: number) => number;
+export const isApplePlatform: () => number;
+export const isAndroidPlatform: () => number;
+export const writeTestLog: (path: string, msg: string) => number;
+export const writeConsoleLog: (msg: string) => number;
+export const oHDrawingCreateFontCollection0100: () => number;
+export const oHDrawingDestroyFontCollection0100: () => number;
+export const oHDrawingDisableFontCollectionFallback0100: () => number;
+export const oHDrawingDisableFontCollectionFallback0200: () => number;
+export const oHDrawingDisableFontCollectionSystemFont0100: () => number;
+export const oHDrawingCreateSharedFontCollection0100: () => Array<number>;
+export const oHDrawingCreateSharedFontCollection0200: () => number;
+export const oHDrawingClearFontCaches0100: () => number;
+export const oHDrawingGetFontCollectionGlobalInstance0100: () => number;
+export const ohDrawingTypographyTest: (caseNum: number) => number;
+export const ohDrawingAddTextStyleDecoration: (caseNum: number) => number;
+export const ohDrawingTextLineEnumerateCaretOffsets: (caseNum: number) => number;
+export const testOHDrawingUnregisterFont: (caseNum: number) => number;
+export const nativeDrawingRegisterFontTest: (caseNum: number) => number;
+export const ohDrawingIsFontSupportedFromPath: (caseNum: number) => number;
+export const ohDrawingIsFontSupportedFromBuffer: (caseNum: number) => number;
+export const ohDrawingRegisterFontByIndex: (caseNum: number) => number;
+export const ohDrawingRegisterFontBufferByIndex: (caseNum: number) => number;
+export const ohDrawingTypographyExtTest: (caseNum: number) => number;
+
