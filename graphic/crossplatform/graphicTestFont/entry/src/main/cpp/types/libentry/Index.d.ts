@@ -1,5 +1,6 @@
 ﻿export const add: (a: number, b: number) => number;
 export const isApplePlatform: () => number;
+export const isAndroidPlatform: () => number;
 export const writeTestLog: (path: string, msg: string) => number;
 export const writeConsoleLog: (msg: string) => number;
 export const oHDrawingCreateFontCollection0100: () => number;

@@ -58,6 +58,10 @@ export default function drawingRegisterFontTest() {
      * @tc.type      : Function
      * @tc.level     : Level 1
      */
+    // The text line APIs are absent from the arkui-x engine library, so on
+    // Android/iOS the native side only registers a SUCCESS stub; the case is
+    // registered on OpenHarmony only instead of reporting a false pass.
+    if (testNapi.isApplePlatform() === 0 && testNapi.isAndroidPlatform() === 0) {
     it('testOHDrawingTextLineEnumerateCaretOffsets001', TestType.FUNCTION | Size.MEDIUMTEST | Level.LEVEL1,
       async (done: Function) => {
       let msg = 'testOHDrawingTextLineEnumerateCaretOffsets001';
@@ -67,6 +71,7 @@ export default function drawingRegisterFontTest() {
       logResult(msg + ' : finished');
       done();
     });
+    }
 
     /**
      * @tc.number    : SUB_GRAPHIC_GRAPHIC_2D_DrawingUnregisterFont_001

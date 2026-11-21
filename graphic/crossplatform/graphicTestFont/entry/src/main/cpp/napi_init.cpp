@@ -13,6 +13,10 @@
 
 #include "ohdrawing_typography_test.h"
 
+#if defined(__APPLE__) || defined(__ANDROID__)
+#include "arkuix_test_font.h"
+#endif
+
 namespace {
 constexpr int32_t SUCCESS = 0;
 constexpr int32_t FAIL = 1;
@@ -217,6 +221,17 @@ static napi_value IsApplePlatform(napi_env env, napi_callback_info info)
     return result;
 }
 
+static napi_value IsAndroidPlatform(napi_env env, napi_callback_info info)
+{
+    napi_value result = nullptr;
+#ifdef __ANDROID__
+    napi_create_int32(env, 1, &result);
+#else
+    napi_create_int32(env, 0, &result);
+#endif
+    return result;
+}
+
 static napi_value Add(napi_env env, napi_callback_info info)
 {
     size_t argc = 2;
@@ -349,11 +364,16 @@ static napi_value OHDrawingCreateSharedFontCollection0100(napi_env env, napi_cal
         napi_set_element(env, result, ARR_NUM_1, result2);
         return result;
     }
-    OH_Drawing_RegisterFont(fc, fontFamily, fontPath);
+#if defined(__APPLE__) || defined(__ANDROID__)
+    const std::string bundledPath = GetBundledTestFontPath();
+    uint32_t errorCode = OH_Drawing_RegisterFont(fc, fontFamily, bundledPath.c_str());
+#else
+    uint32_t errorCode = OH_Drawing_RegisterFont(fc, fontFamily, fontPath);
+#endif
 
     napi_create_int32(env, SUCCESS, &result1);
     napi_set_element(env, result, ARR_NUM_0, result1);
-    napi_create_int32(env, SUCCESS, &result2);
+    napi_create_int32(env, errorCode == 0 ? SUCCESS : FAIL, &result2);
     napi_set_element(env, result, ARR_NUM_1, result2);
 
     OH_Drawing_UnregisterFont(fc, fontFamily);
@@ -373,9 +393,9 @@ static napi_value OHDrawingCreateSharedFontCollection0200(napi_env env, napi_cal
     OH_Drawing_FontCollection *fc = OH_Drawing_CreateSharedFontCollection();
     const char *fontFamily = "xxxxxxx";
     const char *fontPath = "/system/fonts/xxxxxxx.ttf";
-    OH_Drawing_RegisterFont(fc, fontFamily, fontPath);
+    uint32_t errorCode = OH_Drawing_RegisterFont(fc, fontFamily, fontPath);
 
-    napi_create_int32(env, SUCCESS, &result);
+    napi_create_int32(env, errorCode != 0 ? SUCCESS : FAIL, &result);
     OH_Drawing_ClearFontCaches(fc);
     OH_Drawing_DestroyFontCollection(fc);
     return result;
@@ -796,6 +816,7 @@ static void RegisterLogAndFontApis(napi_env env, napi_value exports)
     napi_property_descriptor desc[] = {
         { "add", nullptr, Add, nullptr, nullptr, nullptr, napi_default, nullptr },
         { "isApplePlatform", nullptr, IsApplePlatform, nullptr, nullptr, nullptr, napi_default, nullptr },
+        { "isAndroidPlatform", nullptr, IsAndroidPlatform, nullptr, nullptr, nullptr, napi_default, nullptr },
         { "writeTestLog", nullptr, WriteTestLog, nullptr, nullptr, nullptr, napi_default, nullptr },
         { "writeConsoleLog", nullptr, WriteConsoleLog, nullptr, nullptr, nullptr, napi_default, nullptr },
         { "oHDrawingCreateFontCollection0100", nullptr, OHDrawingCreateFontCollection0100, nullptr, nullptr, nullptr,

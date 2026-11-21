@@ -742,6 +742,10 @@ export default function drawingTypographyTest2() {
      * @tc.type      : Function
      * @tc.level     : Level 1
      */
+    // The Path APIs exercised by cases 103/104 are not part of the arkui-x
+    // engine library, so on Android/iOS the native side stubs them to SUCCESS;
+    // the cases are registered on OpenHarmony only instead of false passes.
+    if (testNapi.isApplePlatform() === 0 && testNapi.isAndroidPlatform() === 0) {
     it('testOHDrawingTypographyTest103', TestType.FUNCTION | Size.MEDIUMTEST | Level.LEVEL1,
       async (done: Function) => {
       let msg = 'testOHDrawingTypographyTest103';
@@ -751,6 +755,7 @@ export default function drawingTypographyTest2() {
       logResult(msg + ' : finished');
       done();
     });
+    }
 
     /**
      * @tc.number    : OHDrawingTypographyTest104
@@ -760,6 +765,7 @@ export default function drawingTypographyTest2() {
      * @tc.type      : Function
      * @tc.level     : Level 1
      */
+    if (testNapi.isApplePlatform() === 0 && testNapi.isAndroidPlatform() === 0) {
     it('testOHDrawingTypographyTest104', TestType.FUNCTION | Size.MEDIUMTEST | Level.LEVEL1,
       async (done: Function) => {
       let msg = 'testOHDrawingTypographyTest104';
@@ -769,6 +775,7 @@ export default function drawingTypographyTest2() {
       logResult(msg + ' : finished');
       done();
     });
+    }
 
     /**
      * @tc.number    : OHDrawingTypographyTest105

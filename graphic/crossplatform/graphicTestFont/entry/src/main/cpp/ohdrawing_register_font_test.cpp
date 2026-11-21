@@ -160,14 +160,16 @@ int NativeDrawingRegisterFontTest001()
 int NativeDrawingRegisterFontTest002()
 {
     OH_Drawing_FontCollection *fontCollection = OH_Drawing_CreateFontCollection();
-    uint32_t errorCode = OH_Drawing_RegisterFontBuffer(fontCollection, FONT_FAMILY, nullptr, FONT_BUFFER_SIZE);
-    std::ifstream fileStream(FONT_PATH);
-    if (fileStream.is_open()) {
-        EXPECT_EQ(errorCode, REG_ZERO);
-        fileStream.close();
-    } else {
-        EXPECT_EQ(errorCode, REG_SIX);
-    }
+    EXPECT_NE(fontCollection, nullptr);
+    uint8_t *buffer = nullptr;
+    size_t fileSize = 0;
+    bool readSuccess = ReadFontFile(&buffer, &fileSize);
+    EXPECT_EQ(readSuccess, true);
+    uint32_t errorCode = OH_Drawing_RegisterFontBuffer(fontCollection, FONT_FAMILY, buffer, fileSize);
+    EXPECT_EQ(errorCode, REG_ZERO);
+    delete[] buffer;
+    errorCode = OH_Drawing_RegisterFontBuffer(fontCollection, FONT_FAMILY, nullptr, FONT_BUFFER_SIZE);
+    EXPECT_EQ(errorCode, REG_SIX);
     OH_Drawing_DestroyFontCollection(fontCollection);
     return TEST_SUCCESS_CODE;
 }
