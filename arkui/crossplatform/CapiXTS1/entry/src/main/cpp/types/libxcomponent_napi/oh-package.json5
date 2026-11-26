@@ -1,0 +1,6 @@
+{
+  "name": "libxcomponent_napi.so",
+  "types": "./Index.d.ts",
+  "version": "1.0.0",
+  "description": "XComponent native binding module (registers OH_NativeXComponent surface/event callbacks at bind time)."
+}

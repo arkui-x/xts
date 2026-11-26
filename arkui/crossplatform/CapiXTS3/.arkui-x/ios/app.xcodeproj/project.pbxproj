@@ -1,0 +1,493 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 54;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		031BF7E6B53E4E05837FCEED /* libuitest.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 31162BCEBC4A4CF8ADEED10F /* libuitest.xcframework */; };
+		14503386ED4B47C9817FAB0B /* libarkui_bubble.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = A03C089753284B54A583A447 /* libarkui_bubble.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		181F9C82B5E7432DB390E18A /* libarkui_sheet.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 790922A198914E63BA3F9929 /* libarkui_sheet.xcframework */; };
+		18C2BD612A6FCC78008F19EA /* napi_init.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 18C2BD602A6FCC78008F19EA /* napi_init.cpp */; };
+		18E4E10E697F44C7941154F6 /* libfile_streamrw.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = DA0182290E8846B9BAC684EE /* libfile_streamrw.xcframework */; };
+		28A37EA1384E4D458EAABE57 /* libcache_download_core.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = E8203169CAFA404397237CAC /* libcache_download_core.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		2FAAE29350A64AD9B68542EE /* libutil_stream.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 454E2474CE1E43DA8C83F569 /* libutil_stream.xcframework */; };
+		34DDE6E8D7DE452CBEE28C9B /* libcrypto_openssl.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = F370CBA6D80A42BD87A8A2A0 /* libcrypto_openssl.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		3B3836FD28E1401E90560798 /* libarkui_focuscontroller.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9E40FF7B494148A8A533527D /* libarkui_focuscontroller.xcframework */; };
+		3DD84A6DAA534F29AA00E219 /* libarkui_componentsnapshot.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0932836D3AE346078CD336D0 /* libarkui_componentsnapshot.xcframework */; };
+		45E91DCB96AF47728718A6EB /* libarkui_componentsnapshot.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 0932836D3AE346078CD336D0 /* libarkui_componentsnapshot.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		4712EEAB8F924F0A9C47469F /* libarkui_sheet.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 790922A198914E63BA3F9929 /* libarkui_sheet.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		5487C00A695D40CBB53E0A71 /* libarkui_button.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0C1D881200DF4AF49B1417AD /* libarkui_button.xcframework */; };
+		77BB17B30FE04498AED6A004 /* libworker.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = AA9EA9461C1B44AC82518954 /* libworker.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		8135D035FE6C49688F575ADA /* libutil.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 9257250A636D4EBE80C80F2C /* libutil.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		81F78020BB6B4A39A475B737 /* libcrypto_openssl.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = F370CBA6D80A42BD87A8A2A0 /* libcrypto_openssl.xcframework */; };
+		892B3F03A5C94FADA122E5DD /* libarkui_bubble.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = A03C089753284B54A583A447 /* libarkui_bubble.xcframework */; };
+		89E41E4529F505070004F33E /* EntryEntryAbilityViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 89E41E4329F505070004F33E /* EntryEntryAbilityViewController.m */; };
+		89E41E4629F505CD0004F33E /* libarkui_ios.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = DF9C1B5D28B9FC3A005DCF58 /* libarkui_ios.xcframework */; };
+		89E41E4729F505CD0004F33E /* libarkui_ios.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = DF9C1B5D28B9FC3A005DCF58 /* libarkui_ios.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		8D69A06D7CC8450BADBF12A7 /* libfile_fs.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 6353552A72A241409D57BB85 /* libfile_fs.xcframework */; };
+		9BA7218960894D3FB41A6F8C /* libhilog.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = C2606A5180A2454994724389 /* libhilog.xcframework */; };
+		9EB15692F5D649419813599A /* libuitest.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 31162BCEBC4A4CF8ADEED10F /* libuitest.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		A6E3921AB56A4A4EA39A83ED /* libfile_streamrw.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = DA0182290E8846B9BAC684EE /* libfile_streamrw.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		A7258A43E3AB4866933A67D7 /* libfile_fs.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 6353552A72A241409D57BB85 /* libfile_fs.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		AE3A374BE1B348E5885354B7 /* libworker.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA9EA9461C1B44AC82518954 /* libworker.xcframework */; };
+		AF673916C83D47109047D8F7 /* libarkui_focuscontroller.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 9E40FF7B494148A8A533527D /* libarkui_focuscontroller.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		BF27E9EA2BC2437191B5EFDD /* libutil.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9257250A636D4EBE80C80F2C /* libutil.xcframework */; };
+		C1492BC4C3A540BE9DDD0606 /* libarkui_button.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 0C1D881200DF4AF49B1417AD /* libarkui_button.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		CB38B43B4FDD45B7BF6CADCC /* libhilog.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = C2606A5180A2454994724389 /* libhilog.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		CB760C12D1FC429189F1B868 /* libarkui_dialog.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = A36B78C147AE4B09A3B888A2 /* libarkui_dialog.xcframework */; };
+		D0C4F55C8CF845639C4DD358 /* libarkui_dialog.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = A36B78C147AE4B09A3B888A2 /* libarkui_dialog.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		B1ACE0D00000000000000002 /* libace_ndk.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = B1ACE0D00000000000000001 /* libace_ndk.xcframework */; };
+		B1ACE0D00000000000000003 /* libace_ndk.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = B1ACE0D00000000000000001 /* libace_ndk.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		DFC5555629D7F36400B63EB3 /* arkui-x in Resources */ = {isa = PBXBuildFile; fileRef = DFC5555529D7F36400B63EB3 /* arkui-x */; };
+		E3B1633AFE004E3884158981 /* libutil_stream.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 454E2474CE1E43DA8C83F569 /* libutil_stream.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		F0AF1AD227D3684F008C55DD /* AppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = F0AF1AD127D3684F008C55DD /* AppDelegate.m */; };
+		F0AF1ADD27D36856008C55DD /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F0AF1ADC27D36856008C55DD /* Assets.xcassets */; };
+		F0AF1AE027D36856008C55DD /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = F0AF1ADE27D36856008C55DD /* LaunchScreen.storyboard */; };
+		F0AF1AE327D36856008C55DD /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = F0AF1AE227D36856008C55DD /* main.m */; };
+		F63D23E4B61D49CE8854A907 /* libcache_download_core.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = E8203169CAFA404397237CAC /* libcache_download_core.xcframework */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		89E41E4829F505CD0004F33E /* Embed Frameworks */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+				89E41E4729F505CD0004F33E /* libarkui_ios.xcframework in Embed Frameworks */,
+				45E91DCB96AF47728718A6EB /* libarkui_componentsnapshot.xcframework in Embed Frameworks */,
+				AF673916C83D47109047D8F7 /* libarkui_focuscontroller.xcframework in Embed Frameworks */,
+				28A37EA1384E4D458EAABE57 /* libcache_download_core.xcframework in Embed Frameworks */,
+				14503386ED4B47C9817FAB0B /* libarkui_bubble.xcframework in Embed Frameworks */,
+				C1492BC4C3A540BE9DDD0606 /* libarkui_button.xcframework in Embed Frameworks */,
+				D0C4F55C8CF845639C4DD358 /* libarkui_dialog.xcframework in Embed Frameworks */,
+				B1ACE0D00000000000000003 /* libace_ndk.xcframework in Embed Frameworks */,
+				4712EEAB8F924F0A9C47469F /* libarkui_sheet.xcframework in Embed Frameworks */,
+				CB38B43B4FDD45B7BF6CADCC /* libhilog.xcframework in Embed Frameworks */,
+				77BB17B30FE04498AED6A004 /* libworker.xcframework in Embed Frameworks */,
+				9EB15692F5D649419813599A /* libuitest.xcframework in Embed Frameworks */,
+				A7258A43E3AB4866933A67D7 /* libfile_fs.xcframework in Embed Frameworks */,
+				A6E3921AB56A4A4EA39A83ED /* libfile_streamrw.xcframework in Embed Frameworks */,
+				E3B1633AFE004E3884158981 /* libutil_stream.xcframework in Embed Frameworks */,
+				8135D035FE6C49688F575ADA /* libutil.xcframework in Embed Frameworks */,
+				34DDE6E8D7DE452CBEE28C9B /* libcrypto_openssl.xcframework in Embed Frameworks */,
+			);
+			name = "Embed Frameworks";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		0932836D3AE346078CD336D0 /* libarkui_componentsnapshot.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = libarkui_componentsnapshot.xcframework; path = frameworks/libarkui_componentsnapshot.xcframework; sourceTree = "<group>"; };
+		0C1D881200DF4AF49B1417AD /* libarkui_button.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = libarkui_button.xcframework; path = frameworks/libarkui_button.xcframework; sourceTree = "<group>"; };
+		18C2BD602A6FCC78008F19EA /* napi_init.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = napi_init.cpp; path = ../../entry/src/main/cpp/napi_init.cpp; sourceTree = "<group>"; };
+		31162BCEBC4A4CF8ADEED10F /* libuitest.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = libuitest.xcframework; path = frameworks/libuitest.xcframework; sourceTree = "<group>"; };
+		454E2474CE1E43DA8C83F569 /* libutil_stream.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = libutil_stream.xcframework; path = frameworks/libutil_stream.xcframework; sourceTree = "<group>"; };
+		6353552A72A241409D57BB85 /* libfile_fs.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = libfile_fs.xcframework; path = frameworks/libfile_fs.xcframework; sourceTree = "<group>"; };
+		790922A198914E63BA3F9929 /* libarkui_sheet.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = libarkui_sheet.xcframework; path = frameworks/libarkui_sheet.xcframework; sourceTree = "<group>"; };
+		89E41E4329F505070004F33E /* EntryEntryAbilityViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = EntryEntryAbilityViewController.m; sourceTree = "<group>"; };
+		89E41E4429F505070004F33E /* EntryEntryAbilityViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = EntryEntryAbilityViewController.h; sourceTree = "<group>"; };
+		9257250A636D4EBE80C80F2C /* libutil.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = libutil.xcframework; path = frameworks/libutil.xcframework; sourceTree = "<group>"; };
+		9E40FF7B494148A8A533527D /* libarkui_focuscontroller.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = libarkui_focuscontroller.xcframework; path = frameworks/libarkui_focuscontroller.xcframework; sourceTree = "<group>"; };
+		A03C089753284B54A583A447 /* libarkui_bubble.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = libarkui_bubble.xcframework; path = frameworks/libarkui_bubble.xcframework; sourceTree = "<group>"; };
+		A36B78C147AE4B09A3B888A2 /* libarkui_dialog.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = libarkui_dialog.xcframework; path = frameworks/libarkui_dialog.xcframework; sourceTree = "<group>"; };
+		B1ACE0D00000000000000001 /* libace_ndk.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = libace_ndk.xcframework; path = "$(ARKUIX_SDK_HOME)/26.0.0/arkui-x/plugins/api/xcframework/ios-release/libace_ndk.xcframework"; sourceTree = "<group>"; };
+		AA9EA9461C1B44AC82518954 /* libworker.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = libworker.xcframework; path = frameworks/libworker.xcframework; sourceTree = "<group>"; };
+		C2606A5180A2454994724389 /* libhilog.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = libhilog.xcframework; path = frameworks/libhilog.xcframework; sourceTree = "<group>"; };
+		DA0182290E8846B9BAC684EE /* libfile_streamrw.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = libfile_streamrw.xcframework; path = frameworks/libfile_streamrw.xcframework; sourceTree = "<group>"; };
+		DF9C1B5D28B9FC3A005DCF58 /* libarkui_ios.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = libarkui_ios.xcframework; path = frameworks/libarkui_ios.xcframework; sourceTree = "<group>"; };
+		DFC5555529D7F36400B63EB3 /* arkui-x */ = {isa = PBXFileReference; lastKnownFileType = folder; path = "arkui-x"; sourceTree = "<group>"; };
+		E8203169CAFA404397237CAC /* libcache_download_core.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = libcache_download_core.xcframework; path = frameworks/libcache_download_core.xcframework; sourceTree = "<group>"; };
+		F0AF1ACD27D3684F008C55DD /* app.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = app.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		F0AF1AD027D3684F008C55DD /* AppDelegate.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = AppDelegate.h; sourceTree = "<group>"; };
+		F0AF1AD127D3684F008C55DD /* AppDelegate.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = AppDelegate.m; sourceTree = "<group>"; };
+		F0AF1ADC27D36856008C55DD /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		F0AF1ADF27D36856008C55DD /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
+		F0AF1AE127D36856008C55DD /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		F0AF1AE227D36856008C55DD /* main.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = main.m; sourceTree = "<group>"; };
+		F370CBA6D80A42BD87A8A2A0 /* libcrypto_openssl.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = libcrypto_openssl.xcframework; path = frameworks/libcrypto_openssl.xcframework; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		F0AF1ACA27D3684F008C55DD /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				89E41E4629F505CD0004F33E /* libarkui_ios.xcframework in Frameworks */,
+				3DD84A6DAA534F29AA00E219 /* libarkui_componentsnapshot.xcframework in Frameworks */,
+				3B3836FD28E1401E90560798 /* libarkui_focuscontroller.xcframework in Frameworks */,
+				F63D23E4B61D49CE8854A907 /* libcache_download_core.xcframework in Frameworks */,
+				892B3F03A5C94FADA122E5DD /* libarkui_bubble.xcframework in Frameworks */,
+				5487C00A695D40CBB53E0A71 /* libarkui_button.xcframework in Frameworks */,
+				CB760C12D1FC429189F1B868 /* libarkui_dialog.xcframework in Frameworks */,
+				B1ACE0D00000000000000002 /* libace_ndk.xcframework in Frameworks */,
+				181F9C82B5E7432DB390E18A /* libarkui_sheet.xcframework in Frameworks */,
+				9BA7218960894D3FB41A6F8C /* libhilog.xcframework in Frameworks */,
+				AE3A374BE1B348E5885354B7 /* libworker.xcframework in Frameworks */,
+				031BF7E6B53E4E05837FCEED /* libuitest.xcframework in Frameworks */,
+				8D69A06D7CC8450BADBF12A7 /* libfile_fs.xcframework in Frameworks */,
+				18E4E10E697F44C7941154F6 /* libfile_streamrw.xcframework in Frameworks */,
+				2FAAE29350A64AD9B68542EE /* libutil_stream.xcframework in Frameworks */,
+				BF27E9EA2BC2437191B5EFDD /* libutil.xcframework in Frameworks */,
+				81F78020BB6B4A39A475B737 /* libcrypto_openssl.xcframework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		F0AF1AC427D3684F008C55DD = {
+			isa = PBXGroup;
+			children = (
+				18C2BD602A6FCC78008F19EA /* napi_init.cpp */,
+				DFC5555529D7F36400B63EB3 /* arkui-x */,
+				F0AF1ACF27D3684F008C55DD /* app */,
+				F0AF1ACE27D3684F008C55DD /* Products */,
+				F0AF1AEB27D36948008C55DD /* Frameworks */,
+			);
+			sourceTree = "<group>";
+		};
+		F0AF1ACE27D3684F008C55DD /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				F0AF1ACD27D3684F008C55DD /* app.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		F0AF1ACF27D3684F008C55DD /* app */ = {
+			isa = PBXGroup;
+			children = (
+				89E41E4429F505070004F33E /* EntryEntryAbilityViewController.h */,
+				89E41E4329F505070004F33E /* EntryEntryAbilityViewController.m */,
+				F0AF1AD027D3684F008C55DD /* AppDelegate.h */,
+				F0AF1AD127D3684F008C55DD /* AppDelegate.m */,
+				F0AF1ADC27D36856008C55DD /* Assets.xcassets */,
+				F0AF1ADE27D36856008C55DD /* LaunchScreen.storyboard */,
+				F0AF1AE127D36856008C55DD /* Info.plist */,
+				F0AF1AE227D36856008C55DD /* main.m */,
+			);
+			path = app;
+			sourceTree = "<group>";
+		};
+		F0AF1AEB27D36948008C55DD /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				DF9C1B5D28B9FC3A005DCF58 /* libarkui_ios.xcframework */,
+				0932836D3AE346078CD336D0 /* libarkui_componentsnapshot.xcframework */,
+				9E40FF7B494148A8A533527D /* libarkui_focuscontroller.xcframework */,
+				E8203169CAFA404397237CAC /* libcache_download_core.xcframework */,
+				A03C089753284B54A583A447 /* libarkui_bubble.xcframework */,
+				0C1D881200DF4AF49B1417AD /* libarkui_button.xcframework */,
+				A36B78C147AE4B09A3B888A2 /* libarkui_dialog.xcframework */,
+				B1ACE0D00000000000000001 /* libace_ndk.xcframework */,
+				790922A198914E63BA3F9929 /* libarkui_sheet.xcframework */,
+				C2606A5180A2454994724389 /* libhilog.xcframework */,
+				AA9EA9461C1B44AC82518954 /* libworker.xcframework */,
+				31162BCEBC4A4CF8ADEED10F /* libuitest.xcframework */,
+				6353552A72A241409D57BB85 /* libfile_fs.xcframework */,
+				DA0182290E8846B9BAC684EE /* libfile_streamrw.xcframework */,
+				454E2474CE1E43DA8C83F569 /* libutil_stream.xcframework */,
+				9257250A636D4EBE80C80F2C /* libutil.xcframework */,
+				F370CBA6D80A42BD87A8A2A0 /* libcrypto_openssl.xcframework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		F0AF1ACC27D3684F008C55DD /* app */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F0AF1AE627D36856008C55DD /* Build configuration list for PBXNativeTarget "app" */;
+			buildPhases = (
+				F0AF1AC927D3684F008C55DD /* Sources */,
+				F0AF1ACA27D3684F008C55DD /* Frameworks */,
+				F0AF1ACB27D3684F008C55DD /* Resources */,
+				89E41E4829F505CD0004F33E /* Embed Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = app;
+			productName = app;
+			productReference = F0AF1ACD27D3684F008C55DD /* app.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		F0AF1AC527D3684F008C55DD /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastUpgradeCheck = 1300;
+				TargetAttributes = {
+					F0AF1ACC27D3684F008C55DD = {
+						CreatedOnToolsVersion = 13.0;
+					};
+				};
+			};
+			buildConfigurationList = F0AF1AC827D3684F008C55DD /* Build configuration list for PBXProject "app" */;
+			compatibilityVersion = "Xcode 9.3";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = F0AF1AC427D3684F008C55DD;
+			productRefGroup = F0AF1ACE27D3684F008C55DD /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				F0AF1ACC27D3684F008C55DD /* app */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		F0AF1ACB27D3684F008C55DD /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F0AF1AE027D36856008C55DD /* LaunchScreen.storyboard in Resources */,
+				DFC5555629D7F36400B63EB3 /* arkui-x in Resources */,
+				F0AF1ADD27D36856008C55DD /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		F0AF1AC927D3684F008C55DD /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				18C2BD612A6FCC78008F19EA /* napi_init.cpp in Sources */,
+				F0AF1AD227D3684F008C55DD /* AppDelegate.m in Sources */,
+				89E41E4529F505070004F33E /* EntryEntryAbilityViewController.m in Sources */,
+				F0AF1AE327D36856008C55DD /* main.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXVariantGroup section */
+		F0AF1ADE27D36856008C55DD /* LaunchScreen.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				F0AF1ADF27D36856008C55DD /* Base */,
+			);
+			name = LaunchScreen.storyboard;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		F0AF1AE427D36856008C55DD /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++17";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 10.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+			};
+			name = Debug;
+		};
+		F0AF1AE527D36856008C55DD /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++17";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 10.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		F0AF1AE727D36856008C55DD /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = arm64;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 29KFH4XW7C;
+				ENABLE_BITCODE = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = app/Info.plist;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 10.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.arkui.capixts3;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				HEADER_SEARCH_PATHS = "$(SRCROOT)/frameworks/libarkui_ios.xcframework/ios-arm64/libarkui_ios.framework/Headers/include";
+				USER_HEADER_SEARCH_PATHS = "$(SRCROOT)/frameworks/libarkui_ios.xcframework/ios-arm64/libarkui_ios.framework/Headers/include";
+			};
+			name = Debug;
+		};
+		F0AF1AE827D36856008C55DD /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = arm64;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 29KFH4XW7C;
+				ENABLE_BITCODE = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = app/Info.plist;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 10.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.arkui.capixts3;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				HEADER_SEARCH_PATHS = "$(SRCROOT)/frameworks/libarkui_ios.xcframework/ios-arm64/libarkui_ios.framework/Headers/include";
+				USER_HEADER_SEARCH_PATHS = "$(SRCROOT)/frameworks/libarkui_ios.xcframework/ios-arm64/libarkui_ios.framework/Headers/include";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		F0AF1AC827D3684F008C55DD /* Build configuration list for PBXProject "app" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F0AF1AE427D36856008C55DD /* Debug */,
+				F0AF1AE527D36856008C55DD /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F0AF1AE627D36856008C55DD /* Build configuration list for PBXNativeTarget "app" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F0AF1AE727D36856008C55DD /* Debug */,
+				F0AF1AE827D36856008C55DD /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = F0AF1AC527D3684F008C55DD /* Project object */;
+}
