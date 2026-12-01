@@ -42,11 +42,10 @@ endif()
 
 set(ARKUIX_NATIVE_API_LEVEL "$ENV{ARKUIX_NATIVE_API_LEVEL}")
 if(ARKUIX_NATIVE_API_LEVEL STREQUAL "")
-    set(ARKUIX_NATIVE_API_LEVEL "26")
+    set(ARKUIX_NATIVE_API_LEVEL "26.0.0")
 endif()
 
 set(ARKUIX_INCLUDE_CANDIDATES
-    "${ARKUIX_SDK_HOME}/26.0.0/arkui-x/engine/lib/include"
     "${ARKUIX_SDK_HOME}/${ARKUIX_NATIVE_API_LEVEL}/arkui-x/engine/lib/include"
     "${ARKUIX_SDK_HOME}/arkui-x/engine/lib/include"
 )
@@ -84,10 +83,19 @@ else()
 endif()
 
 add_library(arkui_native SHARED IMPORTED GLOBAL)
+set(ARKUI_NDK_LIB
+    "${ARKUIX_SDK_HOME}/${ARKUIX_NATIVE_API_LEVEL}/arkui-x/plugins/api/lib/arkui/${ARKUI_ABI_DIR}/libace_ndk.so")
+
+if(NOT EXISTS "${ARKUI_NDK_LIB}")
+    message(FATAL_ERROR
+        "libace_ndk.so not found: ${ARKUI_NDK_LIB}. "
+        "Please check ARKUIX_SDK_HOME, ARKUIX_NATIVE_API_LEVEL and the target ABI.")
+endif()
+
 set_target_properties(
     arkui_native
     PROPERTIES IMPORTED_LOCATION
-    ${ARKUIX_SDK_HOME}/26.0.0/arkui-x/engine/lib/arkui/${ARKUI_ABI_DIR}/libace_ndk.so
+    "${ARKUI_NDK_LIB}"
 )
 
 add_library(arkui_android SHARED IMPORTED GLOBAL)
