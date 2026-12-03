@@ -48,6 +48,8 @@
 		B50B3800F45C4FD9882D3E19 /* libutil.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 93A05283FB934E6998A5C18D /* libutil.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		64CBDCA1465348EBB1729551 /* libcrypto_openssl.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4FE1E19E962E42BF8C9A1DD0 /* libcrypto_openssl.xcframework */; };
 		3F667B08DDC44F05A5843398 /* libcrypto_openssl.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 4FE1E19E962E42BF8C9A1DD0 /* libcrypto_openssl.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		B2ACE0D00000000000000002 /* libace_ndk.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = B2ACE0D00000000000000001 /* libace_ndk.xcframework */; };
+		B2ACE0D00000000000000003 /* libace_ndk.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = B2ACE0D00000000000000001 /* libace_ndk.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -58,6 +60,7 @@
 			dstSubfolderSpec = 10;
 			files = (
 				89E41E4729F505CD0004F33E /* libarkui_ios.xcframework in Embed Frameworks */,
+				B2ACE0D00000000000000003 /* libace_ndk.xcframework in Embed Frameworks */,
 					99DFAD3674E24C14A288C81B /* libarkui_componentsnapshot.xcframework in Embed Frameworks */,
 					14268050551A4DB487D3FA8C /* libarkui_focuscontroller.xcframework in Embed Frameworks */,
 					D382DD0A548740CE9DA76942 /* libcache_download_core.xcframework in Embed Frameworks */,
@@ -109,6 +112,7 @@
 		3EDB85C1075F4DE2AD57A918 /* libutil_stream.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = libutil_stream.xcframework; path = frameworks/libutil_stream.xcframework; sourceTree = "<group>"; };
 		93A05283FB934E6998A5C18D /* libutil.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = libutil.xcframework; path = frameworks/libutil.xcframework; sourceTree = "<group>"; };
 		4FE1E19E962E42BF8C9A1DD0 /* libcrypto_openssl.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = libcrypto_openssl.xcframework; path = frameworks/libcrypto_openssl.xcframework; sourceTree = "<group>"; };
+		B2ACE0D00000000000000001 /* libace_ndk.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = libace_ndk.xcframework; path = "$(ARKUIX_SDK_HOME)/$(ARKUIX_NATIVE_API_LEVEL:default=26.0.0)/arkui-x/plugins/api/xcframework/ios-release/libace_ndk.xcframework"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -117,6 +121,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				89E41E4629F505CD0004F33E /* libarkui_ios.xcframework in Frameworks */,
+				B2ACE0D00000000000000002 /* libace_ndk.xcframework in Frameworks */,
 					DEB9AF7EDE73473C8A68F110 /* libarkui_componentsnapshot.xcframework in Frameworks */,
 					72349B6B207741E7ACA1EA43 /* libarkui_focuscontroller.xcframework in Frameworks */,
 					248203C8765642E5B6E6A789 /* libcache_download_core.xcframework in Frameworks */,
@@ -177,6 +182,7 @@
 			isa = PBXGroup;
 			children = (
 				DF9C1B5D28B9FC3A005DCF58 /* libarkui_ios.xcframework */,
+				B2ACE0D00000000000000001 /* libace_ndk.xcframework */,
 					3D593FB1680E413299668E14 /* libarkui_componentsnapshot.xcframework */,
 					226DBC4DBBD248BEBD4F8F83 /* libarkui_focuscontroller.xcframework */,
 					C1DCE16B422149EE938CDA52 /* libcache_download_core.xcframework */,

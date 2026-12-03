@@ -736,7 +736,7 @@ static napi_value CustomDialogTest_C1(napi_env env, napi_callback_info info)
 {
     CAPI_NODE_LOGI("CustomDialogTest_C1", "CreateNativeNode");
     NAPI_START(customSpan, ARKUI_NODE_CUSTOM_SPAN);
-    auto nodeHandle = nodeAPI->createNode(ARKUI_NODE_XCOMPONENT);
+    auto nodeHandle = nodeAPI->createNode(ARKUI_NODE_TEXT);
     auto options = nullptr;
     char data[8] = "data";
     auto ret = OH_ArkUI_CustomDialog_RegisterOnWillDisappearCallback(options, static_cast<void*>(data),
