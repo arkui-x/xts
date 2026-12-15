@@ -169,7 +169,7 @@ export default function WebSocketTest_4() {
               done();
             }
             try {
-              server.off(null, callback);
+              server.off(null!, callback);
             } catch (err) {
               addTestResult(`The event of unsubscribing to the receiving client messages of WebSocketServer failed,
             code: ${err.code}, message: ${err.message}`);
@@ -214,7 +214,7 @@ export default function WebSocketTest_4() {
               done();
             }
             try {
-              server.off(undefined, callback);
+              server.off(undefined!, callback);
             } catch (err) {
               addTestResult(`The event of unsubscribing to the receiving client messages of WebSocketServer failed,
             code: ${err.code}, message: ${err.message}`);
@@ -255,7 +255,7 @@ export default function WebSocketTest_4() {
             done();
           } else {
             try {
-              server.off('messageReceive', null);
+              server.off('messageReceive', null!);
             } catch (err) {
               addTestResult(`The event of unsubscribing to the receiving client messages of WebSocketServer failed,
               code: ${err.code}, message: ${err.message}`);
@@ -296,7 +296,7 @@ export default function WebSocketTest_4() {
             done();
           } else {
             try {
-              server.off('messageReceive', undefined);
+              server.off('messageReceive', undefined!);
             } catch (err) {
               addTestResult(`The event of unsubscribing to the receiving client messages of WebSocketServer failed,
               code: ${err.code}, message: ${err.message}`);
@@ -517,7 +517,7 @@ export default function WebSocketTest_4() {
               done();
             }
             try {
-              server.on(null, callback)
+              server.on(null!, callback)
             } catch (err) {
               addTestResult(`on connect fail，code: ${err.code}, message: ${err.message}`);
               const errCode = Number(err.code);
@@ -561,7 +561,7 @@ export default function WebSocketTest_4() {
               done();
             }
             try {
-              server.on(undefined, callback)
+              server.on(undefined!, callback)
             } catch (err) {
               addTestResult(`on connect fail，code: ${err.code}, message: ${err.message}`);
               const errCode = Number(err.code);
@@ -675,7 +675,7 @@ export default function WebSocketTest_4() {
               done();
             }
             try {
-              server.off(null, callback);
+              server.off(null!, callback);
             } catch (err) {
               addTestResult(`Failed to unsubscribe from the connection event of WebSocketServer.
               code: ${err.code}, message: ${err.message}`);
@@ -721,7 +721,7 @@ export default function WebSocketTest_4() {
               done();
             }
             try {
-              server.off(undefined, callback);
+              server.off(undefined!, callback);
             } catch (err) {
               addTestResult(`Failed to unsubscribe from the connection event of WebSocketServer.
               code: ${err.code}, message: ${err.message}`);
@@ -762,7 +762,7 @@ export default function WebSocketTest_4() {
             done();
           } else {
             try {
-              await server.off('connect', undefined);
+              await server.off('connect', undefined!);
             } catch (err) {
               addTestResult(`Failed to unsubscribe from the connection event of WebSocketServer.
             code: ${err.code}, message: ${err.message}`);
@@ -1042,7 +1042,7 @@ export default function WebSocketTest_4() {
                 done();
               }
             try {
-              server.on(null, closeCallback);
+              server.on(null!, closeCallback);
             } catch (err) {
               addTestResult(`The closure event for subscribing to WebSocketServer failed,
               code: ${err.code}, message: ${err.message}`);
@@ -1085,7 +1085,7 @@ export default function WebSocketTest_4() {
                 done();
               }
             try {
-              server.on(undefined, closeCallback);
+              server.on(undefined!, closeCallback);
             } catch (err) {
               addTestResult(`The closure event for subscribing to WebSocketServer failed,
               code: ${err.code}, message: ${err.message}`);
@@ -1121,7 +1121,7 @@ export default function WebSocketTest_4() {
             done();
           } else {
             try {
-              server.on('close', null);
+              server.on('close', null!);
             } catch (err) {
               addTestResult(`The closure event for subscribing to WebSocketServer failed,
               code: ${err.code}, message: ${err.message}`);
@@ -1157,7 +1157,7 @@ export default function WebSocketTest_4() {
             done();
           } else {
             try {
-              server.on('close', undefined);
+              server.on('close', undefined!);
             } catch (err) {
               addTestResult(`The closure event for subscribing to WebSocketServer failed,
               code: ${err.code}, message: ${err.message}`);
@@ -1293,7 +1293,7 @@ export default function WebSocketTest_4() {
               done();
             }
             try {
-              server.off(null, closeCallback);
+              server.off(null!, closeCallback);
             } catch (err) {
               addTestResult(`The closure event for subscribing to WebSocketServer failed,
               code: ${err.code}, message: ${err.message}`);
@@ -1337,7 +1337,7 @@ export default function WebSocketTest_4() {
               done();
             }
             try {
-              server.off(undefined, closeCallback);
+              server.off(undefined!, closeCallback);
             } catch (err) {
               addTestResult(`The closure event for subscribing to WebSocketServer failed,
               code: ${err.code}, message: ${err.message}`);
@@ -1374,7 +1374,7 @@ export default function WebSocketTest_4() {
             done();
           } else {
             try {
-              server.off('close', undefined);
+              server.off('close', undefined!);
             } catch (err) {
               addTestResult(`The closure event for subscribing to WebSocketServer failed,
               code: ${err.code}, message: ${err.message}`);
