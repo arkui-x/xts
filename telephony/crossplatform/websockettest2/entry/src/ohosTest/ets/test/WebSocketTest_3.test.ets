@@ -1025,7 +1025,7 @@ export default function WebSocketTest_3() {
               done();
             }
             try {
-              server.on(null, callback)
+              server.on(null!, callback)
             } catch (err) {
               addTestResult(`The Error event for subscribing to the WebSocketServer failed,
               code: ${err.code}, message: ${err.message}`);
@@ -1071,7 +1071,7 @@ export default function WebSocketTest_3() {
               done();
             }
             try {
-              server.on(undefined, callback)
+              server.on(undefined!, callback)
             } catch (err) {
               addTestResult(`The Error event for subscribing to the WebSocketServer failed,
               code: ${err.code}, message: ${err.message}`);
@@ -1189,7 +1189,7 @@ export default function WebSocketTest_3() {
             }
             server.on('error', callback)
             try {
-              server.off(null, callback)
+              server.off(null!, callback)
             } catch (err) {
               addTestResult(`The Error event for subscribing to the WebSocketServer failed,
               code: ${err.code}, message: ${err.message}`);
@@ -1236,7 +1236,7 @@ export default function WebSocketTest_3() {
               done();
             }
             try {
-              server.off(undefined, callback)
+              server.off(undefined!, callback)
             } catch (err) {
               addTestResult(`The Error event for subscribing to the WebSocketServer failed,
               code: ${err.code}, message: ${err.message}`);
@@ -1284,7 +1284,7 @@ export default function WebSocketTest_3() {
             }
             server.on('error', callback)
             try {
-              server.off('error', undefined)
+              server.off('error', undefined!)
             } catch (err) {
               addTestResult(`The Error event for subscribing to the WebSocketServer failed,
               code: ${err.code}, message: ${err.message}`);
@@ -1506,7 +1506,7 @@ export default function WebSocketTest_3() {
               done();
             }
             try {
-              server.on(null, callback);
+              server.on(null!, callback);
             } catch (err) {
               addTestResult(`The event of subscribing to the WebSocketServer to receive client messages failed,
             code: ${err.code}, message: ${err.message}`);
@@ -1553,7 +1553,7 @@ export default function WebSocketTest_3() {
               }
             }
             try {
-              server.on(undefined, callback);
+              server.on(undefined!, callback);
             } catch (err) {
               addTestResult(`The event of subscribing to the WebSocketServer to receive client messages failed,
             code: ${err.code}, message: ${err.message}`);
