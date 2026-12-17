@@ -102,7 +102,7 @@ export default function WebSocketTest_1() {
         const caseName: string = 'ArKUIX_WebSocket_On_HeaderReceive_0200';
         let ws = webSocket.createWebSocket();
         try {
-          ws.on('headerReceive', null);
+          ws.on('headerReceive', null!);
           expect().assertFalse();
           done();
           try {
@@ -140,7 +140,7 @@ export default function WebSocketTest_1() {
         const caseName: string = 'ArKUIX_WebSocket_On_HeaderReceive_0300';
         const ws = webSocket.createWebSocket();
         try {
-          ws.on('headerReceive', undefined);
+          ws.on('headerReceive', undefined!);
           expect().assertFail();
           try {
             const url = `ws://127.0.0.1:8080`;
@@ -219,7 +219,7 @@ export default function WebSocketTest_1() {
         const ws = webSocket.createWebSocket();
         try {
           try {
-            ws.off(null);
+            ws.off(null!);
           } catch (err) {
             addTestResult(`err.code:[${err.code}]，err.message:${err.message}`);
             const errCode = Number(err.code);
@@ -253,7 +253,7 @@ export default function WebSocketTest_1() {
         const ws = webSocket.createWebSocket();
         try {
           try {
-            ws.off(undefined);
+            ws.off(undefined!);
           } catch (err) {
             addTestResult(`err.code:[${err.code}]，err.message:${err.message}`);
             const errCode = Number(err.code);
@@ -287,7 +287,7 @@ export default function WebSocketTest_1() {
         const ws = webSocket.createWebSocket();
         try {
           try {
-            ws.off('headerReceive', null);
+            ws.off('headerReceive', null!);
           } catch (err) {
             addTestResult(`err.code:[${err.code}]，err.message:${err.message}`);
             const errCode = Number(err.code);
@@ -321,7 +321,7 @@ export default function WebSocketTest_1() {
         const ws = webSocket.createWebSocket();
         try {
           try {
-            ws.off('headerReceive', undefined);
+            ws.off('headerReceive', undefined!);
           } catch (err) {
             addTestResult(`err.code:[${err.code}]，err.message:${err.message}`);
             const errCode = Number(err.code);
