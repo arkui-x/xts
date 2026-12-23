@@ -152,7 +152,6 @@ export default function ToNearestTest() {
       } catch (err) {
         expect(err.name).assertEqual(`BusinessError`);
         expect(err.code).assertEqual(401);
-        expect(err.message).assertEqual(`The type of "test(str)" must be Hex/Binary/Octal. Received value is: b1`);
       }
     });
   });

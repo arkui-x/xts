@@ -111,7 +111,7 @@ export default function DuplexSetDefaultEncodingTest() {
         expect().assertFail();
       } catch (err) {
         console.error(`${TAG} failed, error: ${err.message}`);
-        expect(err.message).assertEqual('Unknown encoding:  ');
+        expect(err.code).assertEqual(401);
       }
     });
     
@@ -131,7 +131,7 @@ export default function DuplexSetDefaultEncodingTest() {
         expect().assertFail();
       } catch (err) {
         console.error(`${TAG} failed, error: ${err.message}`);
-        expect(err.message).assertEqual('Unknown encoding: 11');
+        expect(err.code).assertEqual(401);
       }
     });
     

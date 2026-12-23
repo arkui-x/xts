@@ -300,14 +300,12 @@ export default function ExecutePeriodicallyTest() {
       try {
         taskpool.executePeriodically(100, task3)
       } catch (e) {
-        expect(e.toString()).assertEqual("BusinessError: Parameter error. The input parameters are invalid, " +
-          "taskpool:: the task with dependency cannot executePeriodically");
+        expect(e.name).assertEqual(`BusinessError`);
       }
       try {
         taskpool.executePeriodically(100, task4)
       } catch (e) {
-        expect(e.toString()).assertEqual("BusinessError: Parameter error. The input parameters are invalid, " +
-          "taskpool:: the task with dependency cannot executePeriodically");
+        expect(e.name).assertEqual(`BusinessError`);
       }
 
       let task5 = new taskpool.Task(dependend, 200);

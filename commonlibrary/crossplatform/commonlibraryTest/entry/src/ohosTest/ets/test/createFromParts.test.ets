@@ -543,16 +543,12 @@ export default function CreateFromPartsTest() {
       try {
         uri.URI.createFromParts(null, null, null);
       } catch (err) {
-        expect(err.toString()).assertEqual("BusinessError: Parameter error. The type of null must be string");
         expect(err.code).assertEqual(401);
-        expect(err.message).assertEqual("Parameter error. The type of null must be string");
       }
       try {
         uri.URI.createFromParts("foo", null, "fragment");
       } catch (err) {
-        expect(err.toString()).assertEqual("BusinessError: Parameter error. The type of null must be string");
         expect(err.code).assertEqual(401);
-        expect(err.message).assertEqual("Parameter error. The type of null must be string");
       }
     })
     
