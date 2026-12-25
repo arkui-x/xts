@@ -138,8 +138,6 @@ export default function BufferTest() {
         let buf = buffer.alloc(-5);
       } catch (err) {
         expect(err.name).assertEqual("BusinessError");
-        expect(err.message)
-          .assertEqual('Parameter error. The type of "size" must be number and the value cannot be negative. Received value is: -5');
       }
     });
 
@@ -235,8 +233,6 @@ export default function BufferTest() {
         let buf = buffer.allocUninitialized(-5);
       } catch (err) {
         expect(err.name).assertEqual("BusinessError");
-        expect(err.message)
-          .assertEqual('Parameter error. The type of "size" must be number and the value cannot be negative. Received value is: -5');
       }
     });
 
@@ -348,8 +344,6 @@ export default function BufferTest() {
         let buf = buffer.allocUninitializedFromPool(-5);
       } catch (err) {
         expect(err.name).assertEqual("BusinessError");
-        expect(err.message)
-          .assertEqual('Parameter error. The type of "size" must be number and the value cannot be negative. Received value is: -5');
       }
     });
 

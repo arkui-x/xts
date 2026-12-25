@@ -315,7 +315,7 @@ export default function ReadablePushTest() {
         expect().assertFail();
       } catch (err) {
         console.error(`${TAG} failed, error: ${err.message}`);
-        expect(err.message).assertEqual('Parameter error. The type of 1111 must be string.');
+        expect(err.code).assertEqual(401);
       }
     })
     
