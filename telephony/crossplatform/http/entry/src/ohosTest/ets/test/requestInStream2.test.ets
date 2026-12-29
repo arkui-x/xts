@@ -1239,7 +1239,7 @@ export default function requestInStream2() {
         let httpRequest = http.createHttp();
         await sleep(AWAIT_SLEEP_MS_1000)
         let options: http.HttpRequestOptions = {
-          extraData: 'testInformation测试',
+          extraData: 'testInformation',
           header: "content-type': 'application/x-www-form-urlencoded",
         };
         httpRequest.requestInStream("https://httpbin.moyufangge.com/anything", options,
@@ -1275,7 +1275,7 @@ export default function requestInStream2() {
         let httpRequest = http.createHttp();
         await sleep(AWAIT_SLEEP_MS_1000)
         let options: http.HttpRequestOptions = {
-          extraData: 'testInformation测试',
+          extraData: 'testInformation',
           header: "content-type': 'text/xml",
         };
         httpRequest.requestInStream("https://httpbin.moyufangge.com/anything", options,
